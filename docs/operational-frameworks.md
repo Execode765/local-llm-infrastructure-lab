@@ -84,6 +84,16 @@ The frameworks can be used together. For example: **learn** what a metric means,
 - Use AI as an assistant to learning and verification, **not a substitute for independent understanding**.
 - No new purchases, installations, or projects are implied by this document.
 
+## Competency Preservation — AI delegation guardrail
+
+**Never delegate the competency you are actively trying to develop. Delegate the repetitive work surrounding that competency.**
+
+Before delegating, identify the active learning objective. Retain hands-on execution and understanding of tasks that directly develop that competency; use AI for guidance, explanation, review and validation. Delegate surrounding repetitive work only within approved scope, with human review and verification.
+
+Agent supervision may itself become a future learning objective. Introduce agents when appropriate to that objective, with explicit authorization and sufficient technical understanding to evaluate their outputs. Codex integration into the active project rotation is deferred; selective future use in exploratory projects such as Vapor Loop may be considered separately.
+
+**Owner-approved:** 2026-11-28. This is a cross-cutting guardrail, not a fifth foundational framework, a new project or authorization to deploy agents. Existing engineering standards and project checkpoints remain unchanged.
+
 **Core reminder:** *Choose the framework. Follow the steps. Check the result.*
 
-_Last documented: November 2026._
+_Last documented: November 28, 2026._
