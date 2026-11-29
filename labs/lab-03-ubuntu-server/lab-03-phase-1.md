@@ -1,7 +1,7 @@
 # Lab 03 — Ubuntu Server Virtualization and Recovery (Phase 1)
 
 **Date:** 2026-11-07  
-**Status:** Phase 1 complete — baseline snapshot captured; failure/recovery experiments not yet started.
+**Status at the November 7 checkpoint:** Phase 1 complete — baseline snapshot captured; failure/recovery experiments not yet started.
 
 ## Objective
 Build an isolated Ubuntu Server virtual machine on a Windows laptop, establish headless remote administration, verify the baseline, and preserve a known-good recovery point before deliberately testing infrastructure failures.
@@ -62,10 +62,14 @@ Build an isolated Ubuntu Server virtual machine on a Windows laptop, establish h
 
 A VirtualBox snapshot is a rollback checkpoint, **not** an independent backup. The VM and snapshot files reside on the external E: SSD; that drive must remain connected and healthy.
 
-## Next phase — Not yet executed
+## Next phase — Original November 7 plan (not yet executed at that checkpoint)
 - Controlled SSH failure, console diagnosis, and recovery.
 - Network configuration failure/recovery.
 - Linux service and log troubleshooting.
 - Optional LVM expansion and additional fault scenarios after safeguarding the baseline.
 
 See [Lab 03 command reference](lab-03-command-reference.md) for the actual commands used and their purposes.
+
+## Subsequent progress
+
+[Phase 2 Experiment 01 — SSH recovery](lab-03-phase-2-experiment-01-ssh-recovery.md) and [Experiment 02 — SSH hardening](lab-03-phase-2-experiment-02-ssh-hardening.md) are complete within their documented scopes. Other optional scenarios are not claimed complete. See the [current Lab 04 roadmap](../lab-04-infrastructure-monitoring/README.md).

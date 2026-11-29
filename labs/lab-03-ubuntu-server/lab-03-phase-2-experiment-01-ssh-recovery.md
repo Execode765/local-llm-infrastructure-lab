@@ -116,3 +116,5 @@ sudo ss -tlnp | grep ':22'
 5. Restore the smallest failed component and verify with a **new** client connection.
 
 **Experiment status:** Complete. Further Lab 03 Phase 2 experiments are not claimed as completed.
+
+**Subsequent progress:** [Phase 2 Experiment 02 — SSH hardening](lab-03-phase-2-experiment-02-ssh-hardening.md) was subsequently completed and verified within its documented scope. This does not change the original Experiment 01 observations or imply completion of optional scenarios.

@@ -208,7 +208,9 @@ This article is the beginner-friendly companion to our Lab 03 Phase 1 technical 
 
 The technical documents contain the actual installation settings, system commands, troubleshooting observations, verification evidence, and snapshot details.
 
-**Current lab status:** Phase 1 complete. Controlled failure-and-recovery experiments remain pending.
+**Status at the time of this lesson:** Phase 1 complete; controlled failure-and-recovery experiments were pending.
+
+**Subsequent progress (documented November 23, 2026):** [SSH failure and recovery](../labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-01-ssh-recovery.md) and [SSH hardening](../labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) are complete within their documented scope. [Lab 04](../labs/lab-04-infrastructure-monitoring/README.md) is planned, not started.
 
 ## AI-Assisted Educational Documentation
 

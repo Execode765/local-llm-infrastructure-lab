@@ -1,6 +1,6 @@
 # Portable AI Context Archive — Future Research
 
-**Status:** Shelved / future research — not started  
+**Status at capture:** Shelved / future research — not started  
 **Captured:** 2026-11-23  
 **Priority:** After current infrastructure labs and existing engineering commitments  
 **Purpose:** Preserve user-owned project continuity and working context independently of any one AI provider or model.
@@ -65,3 +65,7 @@ Every infrastructure working session already ends by updating its **GitHub exper
 **Future research only.** No export, ingestion, local tooling, sensitive-data collection, model migration, or new active lab is authorized by this document. Do not divert resources from Lab 04 or other existing priorities. Revisit only when requested.
 
 **Working principles:** Build → Test → Understand → Document → Verify; Identify → Explain → Recommend → Document.
+
+## Subsequent disposition
+
+The original concept was taken forward as the separate Personal Knowledge Continuity Protocol project, initiated November 24, 2026. That project's private implementation is active; this document remains a historical concept record, not an additional active lab or source of current implementation status. No private source material or operational identifiers are published here. The Local LLM roadmap and its Lab 04 continuation remain unchanged.

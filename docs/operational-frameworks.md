@@ -94,6 +94,14 @@ Agent supervision may itself become a future learning objective. Introduce agent
 
 **Owner-approved:** 2026-11-28. This is a cross-cutting guardrail, not a fifth foundational framework, a new project or authorization to deploy agents. Existing engineering standards and project checkpoints remain unchanged.
 
+## Documentation-Integrated Completion Principle v1.0
+
+Documentation is an integral component of engineering completion, not a separate post-development assignment. A technical milestone is not formally complete until its results, evidence, decisions, limitations and continuation checkpoint are documented and verified within its approved scope.
+
+Documentation depth shall be proportionate to the complexity, risk and dependencies of the operation.
+
+**Owner-approved:** 2026-11-28. Origin: practical engineering experience during software preservation and recovery in the Personal Knowledge Continuity Protocol project. Extends Build → Test → Understand → Document → Verify and milestone-triggered documentation; not a new foundational framework or project. Existing technical acceptance criteria and competency preservation remain unchanged.
+
 **Core reminder:** *Choose the framework. Follow the steps. Check the result.*
 
 _Last documented: November 28, 2026._

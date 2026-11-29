@@ -171,7 +171,9 @@ The technical experiment documents the commands used to disable SSH, the connect
 
 Unlike this beginner-friendly explanation, the technical report provides the operational details needed to understand and reproduce the controlled experiment.
 
-**Current scope:** This lesson covers the completed SSH failure-and-recovery experiment. SSH security hardening is planned as **Lab 03 — Phase 2, Experiment 02**; it has not been performed or documented as complete.
+**Scope at the time of this lesson:** This lesson covers the completed SSH failure-and-recovery experiment. SSH security hardening was planned as Lab 03 — Phase 2, Experiment 02.
+
+**Subsequent progress (documented November 23, 2026):** [Experiment 02 — SSH hardening](../labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) is complete within its documented scope; see also [Lesson 05](05-ssh-hardening-explained.md).
 
 ## AI-Assisted Educational Documentation
 
