@@ -28,6 +28,10 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 **Command study guide:** [Lab 03 Command Reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) now includes a categorized index for diagnostics, configuration, verification, troubleshooting, recovery, and security commands, with Windows/Ubuntu context and safety labels.
 
+## Supplemental infrastructure discovery — December 1, 2026
+
+[Cloud GPU Resource Discovery and Validation](docs/cloud-gpu-resource-discovery.md) records successful T4 and L4 provisioning, observed compute metering, and A100-to-L4 fallback. A100 and G4 access remain unverified. This is supplemental evidence, not a numbered lab or roadmap change. Lab 04 Experiment 01 remains next.
+
 ## Concepts explained
 
 Beginner-friendly explanations accompany the technical labs. See the [Concepts Explained](concepts-explained/) section for the published lessons and index.
