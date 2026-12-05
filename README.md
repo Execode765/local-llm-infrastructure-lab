@@ -32,6 +32,10 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 [Cloud GPU Resource Discovery and Validation](docs/cloud-gpu-resource-discovery.md) records successful T4 and L4 provisioning, observed compute metering, and A100-to-L4 fallback. A100 and G4 access remain unverified. This is supplemental evidence, not a numbered lab or roadmap change. Lab 04 Experiment 01 remains next.
 
+## Supplemental hardware recovery — December 5, 2026
+
+[Striker — Legacy Desktop Hardware Recovery](docs/striker-hardware-recovery.md) documents multimeter diagnostics, CMOS replacement, peripheral isolation, successful POST and Windows boot. Root cause and stability remain unverified. Comprehensive assessment is deferred until after Lab 04.
+
 ## Concepts explained
 
 Beginner-friendly explanations accompany the technical labs. See the [Concepts Explained](concepts-explained/) section for the published lessons and index.
@@ -45,5 +49,7 @@ Windows, PowerShell, Ollama, local LLMs, NVIDIA GPU acceleration, Oracle Virtual
 **Build → Test → Understand → Document → Verify**
 
 **Identify → Explain → Recommend → Document**
+
+**Let diagnostic evidence drive component replacement, rather than using component replacement as the default diagnostic method.**
 
 Each lab records its objectives, environment, commands, actual observations, troubleshooting, operational implications, and lessons learned. This repository documents hands-on experiments, not claimed production deployments. Planned work is clearly distinguished from completed results.
