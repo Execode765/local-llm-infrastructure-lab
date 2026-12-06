@@ -32,9 +32,9 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 [Cloud GPU Resource Discovery and Validation](docs/cloud-gpu-resource-discovery.md) records successful T4 and L4 provisioning, observed compute metering, and A100-to-L4 fallback. A100 and G4 access remain unverified. This is supplemental evidence, not a numbered lab or roadmap change. Lab 04 Experiment 01 remains next.
 
-## Supplemental hardware recovery — December 5, 2026
+## Physical hardware lifecycle documentation
 
-[Striker — Legacy Desktop Hardware Recovery](docs/striker-hardware-recovery.md) documents multimeter diagnostics, CMOS replacement, peripheral isolation, successful POST and Windows boot. Root cause and stability remain unverified. Comprehensive assessment is deferred until after Lab 04.
+Physical equipment planning, restoration and asset management are maintained in the separate [Infrastructure Deployment Lifecycle](https://github.com/Execode765/Infrastructure-Deployment-Lifecycle) repository. The [Striker legacy desktop recovery report](https://github.com/Execode765/Infrastructure-Deployment-Lifecycle/blob/main/04-physical-deployment/striker-rebuild/striker-hardware-recovery.md) preserves the December 5, 2026 evidence of POST and Windows boot, with root cause and stability still unverified. The [hardware salvage research](https://github.com/Execode765/Infrastructure-Deployment-Lifecycle/blob/main/01-planning/hardware-salvage-and-repurposing.md) also lives there. These administrative changes do not alter the Lab 04 roadmap.
 
 ## Concepts explained
 
