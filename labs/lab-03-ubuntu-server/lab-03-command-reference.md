@@ -407,3 +407,8 @@ Learn reusable shell scripts, PowerShell functions, SSH client profiles (\`~/.ss
 **Source experiments:** [Experiment 01 — SSH Recovery](lab-03-phase-2-experiment-01-ssh-recovery.md) · [Experiment 02 — SSH Hardening](lab-03-phase-2-experiment-02-ssh-hardening.md)
 
 *AI-assisted reference compiled from human-executed lab commands, screenshots, and verified experiment reports. Examples, observations, and unexecuted recovery steps are labeled separately.*
+
+
+## Supplemental maintenance — December 23, 2026
+
+See the [Lab-Admin maintenance command reference](lab-admin-maintenance-2026-12-23.md#command-reference) for preflight, APT refresh and simulation, controlled upgrade/reboot, post-reboot validation and read-only firewall diagnostics. This is a maintenance checkpoint, not an additional numbered experiment.
