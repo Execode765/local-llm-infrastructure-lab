@@ -15,7 +15,11 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 | 03 | Ubuntu Server VM, SSH administration, controlled failure and recovery, security fundamentals | Completed within documented scope — Phase 1 and Phase 2 Experiments 01–02 verified and documented; additional optional troubleshooting exercises not claimed complete | [Phase 1](labs/lab-03-ubuntu-server/lab-03-phase-1.md) · [Phase 2 — Experiment 01: SSH Recovery](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-01-ssh-recovery.md) · [Phase 2 — Experiment 02: SSH Hardening](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) · [Command reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) |
 | 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | Planned — experiments 01–05 outlined; no implementation started | [Lab 04 roadmap and resume checkpoint](labs/lab-04-infrastructure-monitoring/README.md) |
 
-## Latest completed activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
+## Supplemental maintenance — December 23, 2026
+
+[Lab-Admin preventative maintenance](labs/lab-03-ubuntu-server/lab-admin-maintenance-2026-12-23.md) records routine package/security updates, kernel 6.8.0-163, a successful controlled reboot, working SSH and network access, package/service checks and verified pre/post-upgrade snapshots. A guest firewall observation remains a separate review. [Stryker physical Ubuntu maintenance](https://github.com/Execode765/Infrastructure-Deployment-Lifecycle/blob/main/08-maintenance-and-troubleshooting/2026-12-23-stryker-ubuntu-maintenance.md) is documented in the companion lifecycle repository. These are operational checkpoints, not numbered experiments or changes to the Lab 04 roadmap.
+
+## Latest completed numbered activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
 
 **Completed and documented:**
 - Installed Ubuntu Server 24.04.5 LTS in VirtualBox, configured storage and NAT networking, and established SSH access from Windows PowerShell.
