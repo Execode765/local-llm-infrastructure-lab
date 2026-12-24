@@ -1,7 +1,7 @@
 # Lab 04 — Experiment 02: Metrics Collection
 
 **Status:** Not started  
-**Last verified checkpoint:** Planning outline only; no experiment steps performed.
+**Last verified checkpoint:** 2026-12-24 — Experiment 01 guest baseline documented; host capacity and deployment decision pending. No Experiment 02 steps performed.
 
 ## Objective
 
@@ -18,7 +18,7 @@ Confirm that Prometheus collects expected VM metrics over multiple scrapes and r
 ## Execution record
 
 - **Date begun:** Not started
-- **Environment / resource checks:** Pending
+- **Environment / resource checks:** Ubuntu guest baseline recorded; host measurements, guest identity check and placement/resource decision pending
 - **Commands executed:** None
 - **Measured results:** None
 - **Issues / troubleshooting:** None documented
@@ -26,7 +26,7 @@ Confirm that Prometheus collects expected VM metrics over multiple scrapes and r
 
 ## Resume here
 
-Complete and verify [Experiment 01](../experiment-01-baseline/README.md) before starting. Review host and VM capacity and update this checkpoint with the first approved action.
+Review the completed [guest baseline](../experiment-01-baseline/README.md) and finish the remaining read-only checks listed in the [roadmap](../README.md#resume-here). Establish placement, bounded retention/resources and safe access; obtain approval and record the first approved action before installing any components.
 
 [Back to Lab 04 roadmap](../README.md)
 
