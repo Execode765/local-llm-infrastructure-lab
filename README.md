@@ -4,7 +4,7 @@
 
 Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linux server virtualization, remote administration, and infrastructure troubleshooting. The goal is to develop practical skills for systems administration, data center operations, and AI infrastructure.
 
-**Progress snapshot: November 23, 2026** — Labs 01, 02, and 03 completed within their documented scopes. Lab 03 Phase 1 and Phase 2 Experiments 01–02 were completed, verified, and documented. Lab 04 remains planned; Experiment 01 (read-only VM baseline assessment) is the next checkpoint.
+**Progress snapshot: December 24, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 Ubuntu guest baseline collected and documented; host resource checks and deployment placement decision pending. Monitoring software has not been installed.
 
 ## Lab progress
 
@@ -13,13 +13,17 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 | 01 | Ollama deployment, GPU verification, storage and benchmarking | Completed | [Lab 01](labs/lab-01-ollama-setup/) |
 | 02 | Qwen inference and performance testing | Completed within available hardware limits | [Lab 02](labs/lab-02-qwen-inference/lab-02-qwen-inference.md) |
 | 03 | Ubuntu Server VM, SSH administration, controlled failure and recovery, security fundamentals | Completed within documented scope — Phase 1 and Phase 2 Experiments 01–02 verified and documented; additional optional troubleshooting exercises not claimed complete | [Phase 1](labs/lab-03-ubuntu-server/lab-03-phase-1.md) · [Phase 2 — Experiment 01: SSH Recovery](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-01-ssh-recovery.md) · [Phase 2 — Experiment 02: SSH Hardening](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) · [Command reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) |
-| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | Planned — experiments 01–05 outlined; no implementation started | [Lab 04 roadmap and resume checkpoint](labs/lab-04-infrastructure-monitoring/README.md) |
+| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | In progress — Experiment 01 guest baseline complete; deployment gate pending; Experiments 02–05 not started | [Lab 04 roadmap](labs/lab-04-infrastructure-monitoring/README.md) · [Experiment 01 baseline evidence](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) |
 
 ## Supplemental maintenance — December 23, 2026
 
 [Lab-Admin preventative maintenance](labs/lab-03-ubuntu-server/lab-admin-maintenance-2026-12-23.md) records routine package/security updates, kernel 6.8.0-163, a successful controlled reboot, working SSH and network access, package/service checks and verified pre/post-upgrade snapshots. A guest firewall observation remains a separate review. [Stryker physical Ubuntu maintenance](https://github.com/Execode765/Infrastructure-Deployment-Lifecycle/blob/main/08-maintenance-and-troubleshooting/2026-12-23-stryker-ubuntu-maintenance.md) is documented in the companion lifecycle repository. These are operational checkpoints, not numbered experiments or changes to the Lab 04 roadmap.
 
-## Latest completed numbered activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
+## Lab 04 — Experiment 01 guest baseline checkpoint (December 24, 2026)
+
+[Read-only baseline report](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) documents verified network connectivity and DNS, CPU and memory utilization, filesystem/LVM capacity, process and systemd status, socket inventory, and UFW status. Observed 2 vCPUs, 95.5% CPU idle in one sample, ~89% available RAM, ~11 GiB root filesystem availability, 19 GiB unallocated VG capacity, zero failed systemd units, and no listeners on the intended monitoring ports. No guest configuration changes or installations were made. Guest identity output and Windows host resource checks/placement approval remain pending before Experiment 02.
+
+## Prior completed numbered activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
 
 **Completed and documented:**
 - Installed Ubuntu Server 24.04.5 LTS in VirtualBox, configured storage and NAT networking, and established SSH access from Windows PowerShell.
@@ -28,13 +32,13 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 **SSH hardening verified:** Created a pre-hardening snapshot and configuration backups; configured ED25519 key login; added a dedicated early-loading SSH server hardening snippet; passed syntax and effective-policy checks; reloaded the service; confirmed a fresh key-based login and rejection of password-only SSH access; reviewed service logs. Rollback steps are documented but were not executed. See the [technical report](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) and [plain-English lesson](concepts-explained/05-ssh-hardening-explained.md).
 
-**Next work:** Lab 03 is complete within its documented scope. The next planned milestone is Lab 04 — Infrastructure Monitoring and Dashboard Building, beginning with Experiment 01: read-only VM baseline assessment. No Lab 04 implementation has started.
+**Next work:** Finish the remaining read-only readiness checks and approve the Lab 04 component placement, resource budget, and secure access plan before Experiment 02 — Metrics Collection. No monitoring services have been deployed.
 
 **Command study guide:** [Lab 03 Command Reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) now includes a categorized index for diagnostics, configuration, verification, troubleshooting, recovery, and security commands, with Windows/Ubuntu context and safety labels.
 
 ## Supplemental infrastructure discovery — December 1, 2026
 
-[Cloud GPU Resource Discovery and Validation](docs/cloud-gpu-resource-discovery.md) records successful T4 and L4 provisioning, observed compute metering, and A100-to-L4 fallback. A100 and G4 access remain unverified. This is supplemental evidence, not a numbered lab or roadmap change. Lab 04 Experiment 01 remains next.
+[Cloud GPU Resource Discovery and Validation](docs/cloud-gpu-resource-discovery.md) records successful T4 and L4 provisioning, observed compute metering, and A100-to-L4 fallback. A100 and G4 access remain unverified. This is supplemental evidence, not a numbered lab or roadmap change. This earlier discovery is separate from the current Lab 04 baseline checkpoint.
 
 ## Physical hardware lifecycle documentation
 
