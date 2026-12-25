@@ -1,7 +1,7 @@
 # Lab 04 — Experiment 01: Baseline Assessment & Monitoring Fundamentals
 
-**Date:** December 24, 2026  
-**Status:** Ubuntu guest baseline completed and documented; host capacity and deployment placement decision pending.  
+**Date:** December 24, 2026 (read-only baseline); readiness addendum December 25, 2026  
+**Status:** Completed — initial guest baseline December 24; readiness gate resolved December 25.  
 **Environment:** Existing Ubuntu Server VirtualBox VM (`lab03-ubuntu`) on the ASUS ROG Strix Windows host; previously documented Ubuntu 24.04.5 LTS and SSH hardening (not revalidated in this session).  
 **Scope:** Read-only diagnostics. No configuration changes, package installations, storage expansion, or monitoring deployment.
 
@@ -106,7 +106,7 @@ No listener was observed on TCP 3000 (Grafana), 9090 (Prometheus), or 9100 (Node
 
 `sudo ufw status verbose`: `Status: inactive`. Other firewall mechanisms and host-side access controls were not assessed. This observation is not an endorsement of disabling firewalls. No firewall or SSH changes made.
 
-## Verification and resource budget
+## Verification and resource budget (initial December 24 checkpoint)
 
 - Guest network, filesystem/LVM inventory, CPU allocation, memory/swap, idle demand, failed-unit check, socket inventory and UFW status observed and recorded.
 - Baseline suggests sufficient guest headroom for a lightweight, bounded monitoring experiment: 2 vCPUs, ~3.4 GiB available RAM at idle, ~11 GiB currently available on root. No capacity upgrade demonstrated necessary.
@@ -123,8 +123,8 @@ No listener was observed on TCP 3000 (Grafana), 9090 (Prometheus), or 9100 (Node
 - Compare load to available vCPUs; assess I/O wait, steal and swap trends rather than interpreting an isolated idle sample as a guarantee.
 - Inventory ports and current security posture before deployment; binding and reachability are separate questions.
 
-## Resume here
+## Readiness gate addendum — December 25, 2026
 
-**Guest baseline collection is complete. Deployment gate remains pending.** Before Experiment 02 begins, confirm the missing host measurements (Windows physical RAM availability, host CPU availability/VM allocation, and free space on the VM storage drive) and capture guest `hostnamectl`; then choose component placement and a bounded retention/resource plan, confirm safe access and obtain approval. Keep this checkpoint and the roadmap synchronized. Do not install monitoring tools or change networking/firewall settings yet.
+The subsequent read-only checks confirmed guest identity (Ubuntu 24.04.5 LTS, kernel 6.8.0-163-generic), Windows host memory (~63.63 GiB visible, ~46.81 GiB free), host CPU (4 cores/8 logical processors visible, 5% load), F: drive (~448.28 GiB free), and VM allocation (4096 MB RAM, two vCPUs, NAT, existing SSH forwarding). The operator approved co-locating all three monitoring components on the VM, with loopback-only access, a 15-second scrape interval and bounded Prometheus retention (7 days and 1 GB size threshold, not a hard quota). The pre-deployment snapshot was created and verified. These observations resolve the pending readiness gate described in the original baseline above; no baseline measurements were overwritten.
 
-[Back to Lab 04 roadmap](../README.md)
+**Next:** [Experiment 02 — Metrics Collection](../experiment-02-metrics-collection/README.md) has since been completed and verified. For current status, see the [Lab 04 roadmap](../README.md).
