@@ -4,7 +4,7 @@
 
 Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linux server virtualization, remote administration, and infrastructure troubleshooting. The goal is to develop practical skills for systems administration, data center operations, and AI infrastructure.
 
-**Progress snapshot: December 24, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 Ubuntu guest baseline collected and documented; host resource checks and deployment placement decision pending. Monitoring software has not been installed.
+**Progress snapshot: December 25, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 baseline/readiness and Experiment 02 metrics collection verified; Grafana deployment and dashboard construction pending.
 
 ## Lab progress
 
@@ -13,7 +13,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 | 01 | Ollama deployment, GPU verification, storage and benchmarking | Completed | [Lab 01](labs/lab-01-ollama-setup/) |
 | 02 | Qwen inference and performance testing | Completed within available hardware limits | [Lab 02](labs/lab-02-qwen-inference/lab-02-qwen-inference.md) |
 | 03 | Ubuntu Server VM, SSH administration, controlled failure and recovery, security fundamentals | Completed within documented scope — Phase 1 and Phase 2 Experiments 01–02 verified and documented; additional optional troubleshooting exercises not claimed complete | [Phase 1](labs/lab-03-ubuntu-server/lab-03-phase-1.md) · [Phase 2 — Experiment 01: SSH Recovery](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-01-ssh-recovery.md) · [Phase 2 — Experiment 02: SSH Hardening](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) · [Command reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) |
-| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | In progress — Experiment 01 guest baseline complete; deployment gate pending; Experiments 02–05 not started | [Lab 04 roadmap](labs/lab-04-infrastructure-monitoring/README.md) · [Experiment 01 baseline evidence](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) |
+| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | In progress — Experiments 01–02 completed within VM scope; Experiments 03–05 not started | [Lab 04 roadmap](labs/lab-04-infrastructure-monitoring/README.md) · [Experiment 01 baseline evidence](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) · [Experiment 02 metrics collection](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) |
 
 ## Supplemental maintenance — December 23, 2026
 
@@ -21,7 +21,11 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 ## Lab 04 — Experiment 01 guest baseline checkpoint (December 24, 2026)
 
-[Read-only baseline report](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) documents verified network connectivity and DNS, CPU and memory utilization, filesystem/LVM capacity, process and systemd status, socket inventory, and UFW status. Observed 2 vCPUs, 95.5% CPU idle in one sample, ~89% available RAM, ~11 GiB root filesystem availability, 19 GiB unallocated VG capacity, zero failed systemd units, and no listeners on the intended monitoring ports. No guest configuration changes or installations were made. Guest identity output and Windows host resource checks/placement approval remain pending before Experiment 02.
+[Read-only baseline report](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) documents verified network connectivity and DNS, CPU and memory utilization, filesystem/LVM capacity, process and systemd status, socket inventory, and UFW status. Observed 2 vCPUs, 95.5% CPU idle in one sample, ~89% available RAM, ~11 GiB root filesystem availability, 19 GiB unallocated VG capacity, zero failed systemd units, and no listeners on the intended monitoring ports. No guest configuration changes or installations were made. Guest identity, Windows host resource checks and placement approval were subsequently completed and recorded in the readiness addendum.
+
+## Lab 04 — Experiment 02 metrics collection (December 25, 2026)
+
+[Verified deployment report](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) documents package inspection, controlled service startup, Node Exporter metric reconciliation with native Linux commands, Prometheus YAML validation/troubleshooting, 15-second scraping, 7-day/1 GB retention thresholds, and SSH local forwarding to the expression browser. Both loopback targets returned `up=1`, eight samples each over two minutes, and ~3.376 GiB available RAM in browser results. Combined service memory was ~31.82 MiB in one sampled idle checkpoint. Grafana, alerting and physical/Windows/Ollama telemetry are not yet deployed.
 
 ## Prior completed numbered activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
 
@@ -32,7 +36,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 **SSH hardening verified:** Created a pre-hardening snapshot and configuration backups; configured ED25519 key login; added a dedicated early-loading SSH server hardening snippet; passed syntax and effective-policy checks; reloaded the service; confirmed a fresh key-based login and rejection of password-only SSH access; reviewed service logs. Rollback steps are documented but were not executed. See the [technical report](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) and [plain-English lesson](concepts-explained/05-ssh-hardening-explained.md).
 
-**Next work:** Finish the remaining read-only readiness checks and approve the Lab 04 component placement, resource budget, and secure access plan before Experiment 02 — Metrics Collection. No monitoring services have been deployed.
+**Next work:** Review the Experiment 02 closeout and approve Experiment 03 — Dashboard Construction (Grafana). Recheck resource headroom and preserve loopback-only access.
 
 **Command study guide:** [Lab 03 Command Reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) now includes a categorized index for diagnostics, configuration, verification, troubleshooting, recovery, and security commands, with Windows/Ubuntu context and safety labels.
 
@@ -50,7 +54,7 @@ Beginner-friendly explanations accompany the technical labs. See the [Concepts E
 
 ## Technologies
 
-Windows, PowerShell, Ollama, local LLMs, NVIDIA GPU acceleration, Oracle VirtualBox, Ubuntu Server, Linux CLI, SSH, LVM, Git and GitHub.
+Windows, PowerShell, Ollama, local LLMs, NVIDIA GPU acceleration, Oracle VirtualBox, Ubuntu Server, Linux CLI, SSH, LVM, Prometheus, Node Exporter, PromQL, Git and GitHub.
 
 ## Working principles
 
