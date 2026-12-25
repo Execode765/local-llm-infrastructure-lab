@@ -1,9 +1,9 @@
 # Lab 04 — Infrastructure Monitoring & Dashboard Building
 
-**Status:** In progress — Experiment 01 guest baseline completed; deployment gate pending  
+**Status:** In progress — Experiments 01 and 02 completed; Experiment 03 pending  
 **Plan approved:** 2026-11-22  
-**Next action:** Finish host capacity and guest identity checks; approve deployment placement and resource budget before Experiment 02  
-**Last verified checkpoint:** 2026-12-24 — Ubuntu guest baseline collected and documented; no monitoring services installed or dashboard built.
+**Next action:** Review Experiment 02 closeout; approve Grafana deployment in Experiment 03  
+**Last verified checkpoint:** 2026-12-25 — Node Exporter and Prometheus installed, loopback-bound, scraping and queried through SSH-forwarded expression browser; Grafana not installed.
 
 ## Purpose
 
@@ -21,28 +21,30 @@ Learn to observe, measure, troubleshoot, and explain the health of existing infr
 
 | Order | Experiment | Status | Evidence / notes |
 |---|---|---|---|
-| 01 | [Baseline Assessment & Monitoring Fundamentals](experiment-01-baseline/README.md) | Guest baseline complete; deployment gate pending | [Verified results](experiment-01-baseline/README.md); host capacity/placement not yet verified |
-| 02 | [Metrics Collection](experiment-02-metrics-collection/README.md) | Not started | Node Exporter/Prometheus not deployed |
+| 01 | [Baseline Assessment & Monitoring Fundamentals](experiment-01-baseline/README.md) | Completed | [Verified baseline and readiness addendum](experiment-01-baseline/README.md) |
+| 02 | [Metrics Collection](experiment-02-metrics-collection/README.md) | Completed | Both services active; two targets up, eight samples per target over two minutes, SSH browser access verified |
 | 03 | [Dashboard Construction](experiment-03-dashboard-construction/README.md) | Not started | Grafana not deployed |
 | 04 | [Alerts & Troubleshooting](experiment-04-alerts-troubleshooting/README.md) | Not started | No controlled incidents or alerts tested |
 | 05 | [Windows & Local LLM Monitoring](experiment-05-windows-ollama/README.md) | Not started; conditional on resources | No exporter or AI telemetry integration verified |
 
-## Proposed architecture (not deployed)
+## Current architecture (partially deployed)
 
-Ubuntu VM → Node Exporter → Prometheus → Grafana dashboard.
+Ubuntu VM → Node Exporter (127.0.0.1:9100) → Prometheus (127.0.0.1:9090) → Grafana dashboard (planned).
 
-Node Exporter exposes host metrics; Prometheus scrapes and stores time-series data; Grafana queries and displays them. Node Exporter on Ubuntu is the proposed candidate; Prometheus and Grafana placement is **pending host capacity assessment and approval**. Other collectors may be evaluated for Windows or Ollama in Experiment 05. Ollama API inference timings are not automatically Prometheus metrics; integration must be tested rather than assumed.
+Prometheus uses a 15-second scrape interval and 7-day/1 GB size retention thresholds. The Windows expression browser reaches Prometheus through the existing SSH local tunnel; no monitoring ports exposed via new VirtualBox NAT forwards.
+
+Node Exporter exposes host metrics; Prometheus scrapes and stores time-series data; Grafana queries and displays them. Placement on the Ubuntu VM was approved after the host capacity assessment; Node Exporter and Prometheus are operational. Grafana deployment and verification remain Experiment 03 work. Other collectors may be evaluated for Windows or Ollama in Experiment 05. Ollama API inference timings are not automatically Prometheus metrics; integration must be tested rather than assumed.
 
 ## Resume here
 
-**Current checkpoint: Guest baseline complete (2026-12-24).** See [Experiment 01 results](experiment-01-baseline/README.md). Two vCPUs, ~3.4 GiB available RAM at idle, ~11 GiB root filesystem available, 19 GiB unallocated VG capacity, working IPv4/DNS, no failed systemd units, intended monitoring ports without listeners, and UFW inactive were observed.
+**Current checkpoint: Metrics collection verified (2026-12-25).** See [Experiment 02 results](experiment-02-metrics-collection/README.md). Both targets returned `up=1`; eight samples per target over two minutes; available memory query returned ~3.376 GiB via the Windows browser. Combined service cgroup memory observed ~31.82 MiB, zero swap use and ~11 GiB root availability. Config backups and recovery checkpoint retained; snapshot restoration not tested. Grafana is not installed.
 
-Before starting Experiment 02:
+Before starting Experiment 03:
 
-1. Obtain remaining read-only guest identity evidence (`hostnamectl`).
-2. On the Windows host, verify current CPU/RAM headroom, VM allocation, and free space on the VM's storage drive using read-only checks.
-3. Decide where Prometheus/Grafana run, bound storage/retention, and confirm access/security safeguards.
-4. Approve the deployment decision; only then begin Experiment 02. No installation or configuration changes are authorized by this baseline.
+1. Review the Experiment 02 completion evidence and recheck guest resource headroom.
+2. Obtain approval for Grafana deployment; inspect package source and startup behavior before installing.
+3. Configure loopback-only access and authenticated SSH forwarding; a dedicated alias remains proposed, not configured.
+4. Connect Grafana to the existing Prometheus data source and verify dashboard metrics independently according to the [Experiment 03 plan](experiment-03-dashboard-construction/README.md).
 
 After every work session, update: (1) experiment status, (2) commands executed and observed outcomes, (3) unresolved issues, (4) next exact action, (5) date of last verified checkpoint. Keep this file as the authoritative navigation and resumption index.
 
@@ -52,4 +54,4 @@ For each experiment record objective, prerequisites, safety/rollback considerati
 
 **Working principles:** Build → Test → Understand → Document → Verify; Identify → Explain → Recommend → Document.
 
-*Guest baseline evidence is recorded; deployment and Experiments 02–05 remain unstarted.*
+*Experiments 01–02 are complete within their documented VM scope; Experiments 03–05 remain unstarted.*
