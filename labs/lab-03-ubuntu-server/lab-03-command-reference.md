@@ -11,12 +11,62 @@ A command may serve more than one purpose. **Always check the environment and ri
 | --- | --- | --- | --- |
 | Diagnostics **[READ]** | Inspect the current system without changing its configuration | `hostnamectl`, `lsblk`, `ss -tlnp`, `systemctl status` | Initial setup; sections B, C, H |
 | Configuration **[CHANGE]** | Create files or modify settings | `mkdir -p`, `cp -a`, `tee`, `mv`, `chmod` | Sections D, E, F |
+| Text editing **[CHANGE]** | Navigate, edit, save, and verify configuration files | `nano`, Ctrl+O, Ctrl+X, `diff -u` | [GNU nano cheat sheet](#ubuntu--gnu-nano-keyboard-cheat-sheet) |
 | Verification **[TEST]** | Check whether the intended result occurred | `sshd -t`, `sshd -T`, `cmp`, `diff -r`, fresh `ssh` login | Sections D, F, G |
 | Troubleshooting **[READ]** | Find why something failed | `journalctl`, `ls -la`, `ssh -v`, `systemctl --failed` | Sections B, H, J |
 | Recovery **[RECOVERY]** | Restore service or reverse a change | `systemctl start ssh.socket`, disable the hardening snippet | Sections B, I; Experiment 01 |
 | Security **[READ/CHANGE/TEST]** | Manage authentication and access | `ssh-keygen`, `authorized_keys`, `chmod 700`, `PasswordAuthentication no` | Sections C–G |
 
 **Safety note:** `[READ]` means the example is intended for inspection, not that every command with the same name is harmless. `systemctl stop` is disruptive; `systemctl status` is not. Recovery examples in section I were **documented but not executed** in Experiment 02.
+
+## Ubuntu — GNU nano keyboard cheat sheet
+
+**Added December 25, 2026 (Lab 04, Experiment 02).** Reference for editing Linux configuration files in an SSH session from Windows Terminal. Based on the shortcut bar in GNU nano 7.2; not every shortcut was individually tested during the lab.
+
+### Read the shortcut notation
+
+- `^` (caret) means **hold Ctrl**, not the up arrow. For example, `^K` means Ctrl+K.
+- `M-` means **Meta**, normally Alt in Windows Terminal. For example, `M-U` means Alt+U. If the terminal intercepts Alt, press and release Esc, then press the letter.
+- Use the regular arrow keys to move the cursor. Home/End move to the beginning/end of a line, and Page Up/Page Down move through the file.
+- An asterisk beside the filename means unsaved changes. A left-pointing marker on a long line means some text lies off-screen horizontally; use Home/End to inspect either end.
+
+### Shortcut reference
+
+| Nano notation | Keyboard shortcut | Action |
+| --- | --- | --- |
+| `^G` | Ctrl+G | Open help |
+| `^O` | Ctrl+O | Write out (save); press Enter to confirm filename |
+| `^X` | Ctrl+X | Exit; respond to any unsaved-change prompt |
+| `^K` | Ctrl+K | Cut current line or marked text into Nano's cut buffer |
+| `^U` | Ctrl+U | Paste Nano's cut buffer |
+| `^W` | Ctrl+W | Search |
+| `^\\` | Ctrl+Backslash | Find and replace |
+| `^C` | Ctrl+C | Display cursor location inside Nano (different from interrupting a shell command) |
+| `^/` | Ctrl+/ | Go to line/column |
+| `M-U` | Alt+U | Undo |
+| `M-E` | Alt+E | Redo |
+| `M-A` | Alt+A | Toggle selection mark; move cursor to select text |
+| `M-6` | Alt+6 | Copy current line or marked text to Nano's cut buffer |
+
+### Nano cut buffer versus Windows clipboard
+
+Inside Nano, Ctrl+K, Ctrl+U, and Alt+6 operate on Nano's own buffer, not necessarily the Windows clipboard. In Windows Terminal, Ctrl+Shift+C typically copies selected terminal text and Ctrl+Shift+V pastes from the Windows clipboard; these shortcuts may be customized. Do not confuse Ctrl+V (Nano page-down) with Windows paste.
+
+### Safe editing workflow
+
+1. Identify the correct file and verify whether an original backup already exists. Preserve a backup before editing privileged configuration; do not overwrite a known-good backup.
+2. Open the file with `nano filename` (ordinary file) or `sudo nano /path/to/config` (privileged configuration; **[CHANGE]** only when authorized).
+3. Edit only the intended settings. If replacing the entire file, ensure old entries are removed; duplicate or misindented YAML can fail parsing.
+4. Ctrl+O, Enter, Ctrl+X to save and exit. To discard unsaved edits instead, exit and decline the save prompt.
+5. Verify the exact diff and run the application's own syntax/configuration validation before starting or reloading a service.
+
+**Lab 04 example — [READ]:** compare the original Prometheus startup settings to the edited file:
+
+```bash
+sudo diff -u /etc/default/prometheus.bak /etc/default/prometheus
+```
+
+A line beginning `-` was removed and a line beginning `+` was added (excluding diff headers). Exit status 1 from `diff` means differences were found, not necessarily an error. A saved edit is not proof that the running service has applied it.
 
 ## Windows PowerShell — Host diagnostics
 ```powershell
