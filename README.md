@@ -7,7 +7,7 @@ This repository reflects a collaborative learning process: Kelli directs the pro
 
 Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linux server virtualization, remote administration, and infrastructure troubleshooting. The goal is to develop practical skills for systems administration, data center operations, and AI infrastructure.
 
-**Progress snapshot: December 25, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 baseline/readiness and Experiment 02 metrics collection verified; Grafana deployed and connected to Prometheus; community dashboard verified; hand-built dashboard pending.
+**Progress snapshot: December 26, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 baseline/readiness and Experiment 02 metrics collection verified; Grafana deployed and connected to Prometheus; community dashboard verified; hand-built dashboard underway with three panels observed.
 
 ## Lab progress
 
@@ -16,7 +16,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 | 01 | Ollama deployment, GPU verification, storage and benchmarking | Completed | [Lab 01](labs/lab-01-ollama-setup/) |
 | 02 | Qwen inference and performance testing | Completed within available hardware limits | [Lab 02](labs/lab-02-qwen-inference/lab-02-qwen-inference.md) |
 | 03 | Ubuntu Server VM, SSH administration, controlled failure and recovery, security fundamentals | Completed within documented scope — Phase 1 and Phase 2 Experiments 01–02 verified and documented; additional optional troubleshooting exercises not claimed complete | [Phase 1](labs/lab-03-ubuntu-server/lab-03-phase-1.md) · [Phase 2 — Experiment 01: SSH Recovery](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-01-ssh-recovery.md) · [Phase 2 — Experiment 02: SSH Hardening](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) · [Command reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) |
-| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | In progress — Experiments 01–02 completed within VM scope; Experiment 03 in progress (Grafana and community dashboard verified); Experiments 04–05 not started | [Lab 04 roadmap](labs/lab-04-infrastructure-monitoring/README.md) · [Experiment 01 baseline evidence](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) · [Experiment 02 metrics collection](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) · [Experiment 03 dashboard construction](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) |
+| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | In progress — Experiments 01–02 completed within VM scope; Experiment 03 in progress (Grafana and community dashboard verified; first three custom panels observed); Experiments 04–05 not started | [Lab 04 roadmap](labs/lab-04-infrastructure-monitoring/README.md) · [Experiment 01 baseline evidence](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) · [Experiment 02 metrics collection](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) · [Experiment 03 dashboard construction](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) |
 
 ## Supplemental maintenance — December 23, 2026
 
@@ -32,7 +32,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 ## Lab 04 — Experiment 03 Grafana deployment checkpoint (December 25, 2026)
 
-[In-progress technical record](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) documents third-party APT trust, package verification, controlled Grafana installation, loopback-only access, Prometheus integration, Explore queries and Node Exporter Full dashboard import. Hand-built dashboard construction, panel reconciliation and final export remain pending.
+[In-progress technical record](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) documents third-party APT trust, package verification, controlled Grafana installation, loopback-only access, Prometheus integration, Explore queries and Node Exporter Full dashboard import. First three hand-built panels observed on December 26; remaining panels, save persistence, reconciliation and final export remain pending. [PromQL Reference & Query Construction Guide](labs/lab-04-infrastructure-monitoring/promql-reference.md) links native Linux diagnostics and PromQL.
 
 ## Prior completed numbered activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
 
