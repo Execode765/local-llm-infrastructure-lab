@@ -1,7 +1,7 @@
 # Lab 04 — Experiment 03: Dashboard Construction
 
-**Status:** In progress — Grafana deployment, data source, Explore queries and community dashboard verified; hand-built dashboard pending.  
-**Last verified checkpoint:** December 25, 2026 (Indiana local time; guest logs use UTC).  
+**Status:** In progress — Grafana deployment, data source, Explore queries and community dashboard verified; hand-built dashboard underway (three panels observed).  
+**Last verified checkpoint:** December 26, 2026 (Indiana local time; guest logs use UTC).  
 **Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator, with ChatGPT as an AI-assisted engineering tutor and documentation collaborator. The operator approves changes, executes commands, performs GUI actions and reports evidence; ChatGPT assists with planning, interpretation, troubleshooting and documentation. No claim of unaided execution or autonomous AI administration.
 
 ## Objective
@@ -136,6 +136,11 @@ Explore query results:
 
 Imported [Node Exporter Full (ID 1860)](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) as **Lab04 - Node Exporter Full**, using data source prometheus, job node, nodename lab03-ubuntu and instance 127.0.0.1:9100. Recordings show one-hour history, 30-second refresh and populated CPU, memory, filesystem, network and disk I/O/pressure panels; observed swap 0%, root FS 67.8%, RAM used 20.9%, 2 vCPUs, root size ~19 GiB, uptime ~5.9 hours. Figures are approximate point-in-time readings, not simultaneous native-command comparisons. Optional collectors and physical sensors are not assumed available. Do not enable more collectors merely to eliminate no-data panels. Source dashboard attribution retained; user-built dashboard will be exported separately.
 
+## Custom dashboard checkpoint — December 26, 2026
+Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings confirm two Stat panels (Node Exporter Status and Prometheus Status), both green UP; Instant, Prometheus data source, value mappings and UNKNOWN fallback configured. CPU Utilization Time series panel uses `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))`, Range query, Percent (0-100), and displayed 0–100% scale. Initial accidental value mappings for Unit/Min/Max produced incorrect axis labels; corrected using Standard options. Rough visual CPU estimates: 10–12% through much of the displayed six-hour interval, peak near 40%. Synchronized reconciliation, failure-state testing and export remain pending. Dashboard is shown in edit mode; final save persistence has not yet been rechecked.
+
+Study resource: [PromQL Reference & Query Construction Guide](../promql-reference.md) — bidirectional native Linux/metric reference, query construction, validation, and panel configuration. Examples not yet executed are explicitly identified as study references.
+
 ## Completion gate and next action
 
 - [x] Deployment readiness, recovery snapshot, repository trust and package integrity.
@@ -146,6 +151,6 @@ Imported [Node Exporter Full (ID 1860)](https://grafana.com/grafana/dashboards/1
 - [ ] Independently reconcile panels against native commands and raw data, documenting units, query windows and sampling.
 - [ ] Export hand-built dashboard configuration without secrets and document reusable technical steps, plain-English explanations and command references.
  
-**Resume:** Start the custom dashboard with Node Exporter scrape status (`up{job="node"}`, instant query, Stat panel), then add further metrics one at a time. This is a proposed next action, not yet performed. Experiment 03 remains in progress. Test documentation in a separate environment only when authorized; hardware identifiers, IPs, versions, disk layouts, permissions and source validation must be rediscovered rather than copied blindly.
+**Resume:** Verify save persistence and construct Memory Utilization next; then continue remaining panels, including network per objective. Experiment 03 remains in progress. Test documentation in a separate environment only when authorized; hardware identifiers, IPs, versions, disk layouts, permissions and source validation must be rediscovered rather than copied blindly.
 
 [Back to Lab 04 roadmap](../README.md)
