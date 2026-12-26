@@ -1,0 +1,80 @@
+# PromQL Reference & Query Construction Guide
+
+**Study guide — Lab 04 | December 26, 2026**  
+**Learning collaboration:** Kelli Love (EXEcode765), hands-on operator and project owner; ChatGPT, AI-assisted engineering tutor and documentation collaborator.
+
+## Purpose
+Learn to trace telemetry in both directions: native Linux diagnostics → kernel interfaces → Node Exporter metric → Prometheus query → Grafana visualization; or start with a surprising dashboard value and work backward to independently corroborate it. This is a conceptual correspondence, not bidirectional network traffic or an exact one-to-one translation between every command and query.
+
+**Build → Test → Understand → Document → Verify.** Do not memorize all metrics or blindly copy queries. Discover, interpret, adapt and verify. This guide is a learning reference, not evidence that every example has been executed.
+
+## Discover locally (read-only, Ubuntu guest)
+```bash
+curl -fsS http://127.0.0.1:9100/metrics | grep '^# HELP node_'
+curl -fsS http://127.0.0.1:9100/metrics | grep '^# TYPE node_'
+curl -fsS http://127.0.0.1:9090/api/v1/label/__name__/values | python3 -m json.tool
+```
+Use HELP for meaning, TYPE for gauge/counter classification, sample lines for labels and actual values. The exporter endpoint describes current raw samples; Prometheus lists stored metric names, which may include series that are no longer active.
+
+In Grafana, use Explore, Metrics browser, Builder mode or Code mode with Explain. Inspect queries in the existing Node Exporter Full dashboard (ID 1860) as examples, preserving attribution and adapting labels/windows to the environment. Use the Prometheus expression browser via the existing SSH tunnel to test expressions independently.
+
+## Linux-to-PromQL quick reference
+Examples assume Lab 04 job labels `node` and `prometheus`. Rediscover them when migrating. These commands are read-only; use the Ubuntu guest, not Windows PowerShell. Native measurements and scraped values may differ because of sampling time, units, rounding, definitions or permissions.
+
+| Question | Native command/interface | PromQL | Output |
+|---|---|---|---|
+| Is the node scrape successful? | `systemctl is-active prometheus-node-exporter`; `curl -fsS http://127.0.0.1:9100/metrics` | `up{job="node"}` | 1 or 0 |
+| Is Prometheus self-scraping? | `systemctl is-active prometheus`; `curl -fsS http://127.0.0.1:9090/-/ready` | `up{job="prometheus"}` | 1 or 0 |
+| CPU non-idle time | `top`; `cat /proc/stat` | `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))` | percent, includes iowait and steal |
+| Total memory | `free -b`; `cat /proc/meminfo` | `node_memory_MemTotal_bytes{job="node"}` | bytes |
+| Available memory | `free -b` | `node_memory_MemAvailable_bytes{job="node"} / 1024^3` | GiB |
+| Memory utilization (availability-based) | `free -b` | `100 * (1 - node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"})` | percent |
+| Root filesystem capacity | `df -B1 /` | `node_filesystem_size_bytes{job="node",mountpoint="/"}` | bytes |
+| Root filesystem available | `df -B1 /` | `node_filesystem_avail_bytes{job="node",mountpoint="/"}` | bytes available to unprivileged users |
+| Root capacity unavailable | `df -B1 /` | `100 * (1 - node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"})` | percent; includes reserved blocks |
+| Uptime | `uptime`; `cat /proc/uptime` | `time() - node_boot_time_seconds{job="node"}` | seconds |
+| Load averages | `uptime`; `cat /proc/loadavg` | `node_load1{job="node"}`, `node_load5{job="node"}`, `node_load15{job="node"}` | load, not percent |
+| Network receive rate | `ip -s link show enp0s3` | `rate(node_network_receive_bytes_total{job="node",device="enp0s3"}[5m])` | B/s |
+| Network transmit rate | `ip -s link show enp0s3` | `rate(node_network_transmit_bytes_total{job="node",device="enp0s3"}[5m])` | B/s |
+
+Notes: Linux `df` Use% generally uses used/(used+available), with used=size-free, not the capacity-unavailable expression above. For a df-like percentage before rounding, use:
+```promql
+100 * (node_filesystem_size_bytes{job="node",mountpoint="/"} - node_filesystem_free_bytes{job="node",mountpoint="/"})
+/ (node_filesystem_size_bytes{job="node",mountpoint="/"} - node_filesystem_free_bytes{job="node",mountpoint="/"} + node_filesystem_avail_bytes{job="node",mountpoint="/"})
+```
+The 40 GiB virtual disk is not the same as the mounted root filesystem. Linux host metrics reflect the VM, not physical Windows host RAM, CPU or temperature.
+
+## Common syntax and query construction
+- Metric selector: `node_load1`. Label filter: `node_load1{job="node"}`.
+- A gauge describes a measured value; a counter normally increases until reset. Use `rate(counter[5m])` for per-second change, not the raw cumulative counter as a utilization sample.
+- `avg by (instance)` combines matching CPU series into a per-instance average; `sum by (...)` aggregates where addition is meaningful.
+- `[5m]` selects a lookback window for rate. The lab scrapes every 15 seconds. Ensure enough samples exist; adapt window under different scrape intervals. A range query evaluates the expression repeatedly; an instant query evaluates once at its evaluation time.
+- Byte conversions: divide by 1024^2 for MiB or 1024^3 for GiB; bytes × 8 = bits. For Grafana binary byte units, alternatively return raw bytes and select the corresponding unit; do not convert twice.
+- Percentage: divide part/whole and multiply by 100. Use Grafana Percent (0-100) for already scaled values, not Percent (0.0-1.0).
+- Memory example: select total and available separately; calculate available/total, subtract from 1, then multiply by 100. Inspect each stage and verify with `free -b`.
+
+## Grafana panel reference
+For target status: Stat, Instant, Code, `up{job="node"}` or `up{job="prometheus"}`, map 1→UP green, 0→Down red, Null→Unknown and set No value to UNKNOWN. A missing series may show No data. A Prometheus outage can cause a data source error, not a reliable DOWN status from its own database; use independent monitoring if needed. UP confirms successful scrape, not application health in general.
+
+For CPU/memory percentage graphs: Time series, Range, Code, Standard options Unit Percent (0-100), Min 0, Max 100, Decimals 2 if desired. Do not create value mappings for Unit/Min/Max; those are separate standard options. Check Axis options for explicit limits if needed. For available RAM, return GiB and label GiB (or use raw bytes and binary unit). For uptime, return seconds and use duration formatting.
+
+## Reconciliation exercise
+1. Choose one dashboard metric; open its panel editor and identify query, job/instance/device labels, time range, unit and aggregation.
+2. Test its raw metric in the expression browser and inspect HELP/TYPE at the exporter.
+3. Run the corresponding native command and record timestamp, units, sample window and exact target.
+4. Explain any difference; do not treat a five-minute CPU average as a one-second snapshot or load as CPU percent.
+5. In the reverse direction choose a native command, locate its analogous metric and build a panel; verify expected healthy and missing-data behaviors.
+6. Save the dashboard and export a sanitized configuration when the lab reaches that gate. No passwords, SSH private keys, or sensitive host details in public documentation.
+
+## Evidence vs reference
+By December 26, operator screenshots/recordings showed working Node Exporter and Prometheus Stat panels (UP) and a CPU time-series graph with percent formatting. CPU graph visually showed roughly 10–12% for much of the six-hour period and a peak near 40%; no independent synchronized comparison yet. Memory availability and utilization queries were previously demonstrated in Explore; the remaining custom panels and failure-path checks are not yet verified. Other example queries above are study references, not completed experiments.
+
+## Resources
+- [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
+- [Prometheus Node Exporter guide](https://prometheus.io/docs/guides/node-exporter/)
+- [Grafana Prometheus query editor](https://grafana.com/docs/grafana/latest/datasources/prometheus/query-editor/)
+- [Grafana standard options](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/configure-standard-options/)
+- [Node Exporter Full, dashboard 1860](https://grafana.com/grafana/dashboards/1860-node-exporter-full/)
+- [Experiment 03 engineering record](experiment-03-dashboard-construction/README.md)
+- [Experiment 01 native baseline](experiment-01-baseline/README.md)
+- [Experiment 02 metric collection](experiment-02-metrics-collection/README.md)
