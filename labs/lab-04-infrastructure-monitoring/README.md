@@ -3,7 +3,7 @@
 **Status:** In progress — Experiments 01 and 02 completed; Experiment 03 in progress  
 **Plan approved:** 2026-11-22  
 **Next action:** Build the custom dashboard and validate panels in Experiment 03  
-**Last verified checkpoint:** 2026-12-25 — Grafana deployed, loopback-bound, Prometheus connected, Explore and community dashboard verified.
+**Last verified checkpoint:** 2026-12-26 — First three custom panels observed; final save persistence and reconciliation pending.
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Learn to observe, measure, troubleshoot, and explain the health of existing infr
 |---|---|---|---|
 | 01 | [Baseline Assessment & Monitoring Fundamentals](experiment-01-baseline/README.md) | Completed | [Verified baseline and readiness addendum](experiment-01-baseline/README.md) |
 | 02 | [Metrics Collection](experiment-02-metrics-collection/README.md) | Completed | Both services active; two targets up, eight samples per target over two minutes, SSH browser access verified |
-| 03 | [Dashboard Construction](experiment-03-dashboard-construction/README.md) | In progress | Grafana, data source and community dashboard verified; custom dashboard pending |
+| 03 | [Dashboard Construction](experiment-03-dashboard-construction/README.md) | In progress | Grafana, data source and community dashboard verified; two status panels and CPU graph observed |
 | 04 | [Alerts & Troubleshooting](experiment-04-alerts-troubleshooting/README.md) | Not started | No controlled incidents or alerts tested |
 | 05 | [Windows & Local LLM Monitoring](experiment-05-windows-ollama/README.md) | Not started; conditional on resources | No exporter or AI telemetry integration verified |
 
@@ -37,9 +37,9 @@ Node Exporter exposes host metrics; Prometheus scrapes and stores time-series da
 
 ## Resume here
 
-**Current checkpoint: Grafana deployment and community dashboard verified (2026-12-25).** See [Experiment 03 checkpoint](experiment-03-dashboard-construction/README.md). All three services enabled and active, loopback-only listeners; data source connection and Explore queries verified. Community dashboard ID 1860 populated. Custom dashboard, panel reconciliation and export pending.
+**Current checkpoint: First three custom panels observed (2026-12-26).** See [Experiment 03 checkpoint](experiment-03-dashboard-construction/README.md). All three services enabled and active, loopback-only listeners; data source connection and Explore queries verified. Community dashboard ID 1860 populated. Custom dashboard has two UP indicators and CPU history; remaining panels, reconciliation and export pending. [PromQL study guide](promql-reference.md) is available.
 
-Next action: hand-build the EXEcode765 Infrastructure Overview dashboard one panel at a time; independently verify each metric and capture a repeatable command/configuration reference. Dedicated SSH alias remains proposed. No changes to physical nodes or additional monitoring scope authorized.
+Next action: save and verify the custom dashboard, then build Memory Utilization; independently verify each metric and capture a repeatable command/configuration reference. Dedicated SSH alias remains proposed. No changes to physical nodes or additional monitoring scope authorized.
 
 After every work session, update: (1) experiment status, (2) commands executed and observed outcomes, (3) unresolved issues, (4) next exact action, (5) date of last verified checkpoint. Keep this file as the authoritative navigation and resumption index.
 
