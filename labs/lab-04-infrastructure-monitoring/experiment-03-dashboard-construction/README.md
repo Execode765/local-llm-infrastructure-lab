@@ -1,33 +1,151 @@
 # Lab 04 — Experiment 03: Dashboard Construction
 
-**Status:** Not started  
-**Last verified checkpoint:** Planning outline only; no experiment steps performed.
+**Status:** In progress — Grafana deployment, data source, Explore queries and community dashboard verified; hand-built dashboard pending.  
+**Last verified checkpoint:** December 25, 2026 (Indiana local time; guest logs use UTC).  
+**Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator, with ChatGPT as an AI-assisted engineering tutor and documentation collaborator. The operator approves changes, executes commands, performs GUI actions and reports evidence; ChatGPT assists with planning, interpretation, troubleshooting and documentation. No claim of unaided execution or autonomous AI administration.
 
 ## Objective
 
-Deploy Grafana when feasible; connect Prometheus data source; compare an existing Linux dashboard with a small hand-built dashboard for CPU, RAM, disk, network, uptime and target availability.
+Deploy Grafana, connect Prometheus, compare an existing Linux dashboard with a hand-built dashboard for CPU, RAM, disk, network, uptime and target availability. Preserve reproducible procedures and explanations that can be adapted to other environments.
 
-## Expected deliverable
+## Deployment checkpoint — executed and observed
 
-Dashboard configuration/export, screenshots from actual telemetry, metric definitions and interpretation.
+### 1. Readiness and recovery
 
-## Verification / success criteria
+Existing Ubuntu 24.04.5 LTS VirtualBox VM, 2 vCPUs, 4 GiB assigned RAM, 40 GiB virtual disk, SSH key access. Read-only checks: `hostnamectl`, `uptime`, `free -m`, `df -hT /`, `systemctl is-active prometheus prometheus-node-exporter`, `systemctl --failed`, socket inventory and Prometheus API `up`. Both monitoring services active after guest boot, both scrape targets 1, zero failed units, port 3000 unused, 3449 MiB available RAM, zero swap, 11 GiB root availability. Historical persistence across restart not verified.
 
-Verify panels against raw metrics, note units and sampling intervals, and avoid treating sample/mock data as results.
+Approved Grafana OSS on the existing Ubuntu VM, loopback-only access, existing SSH tunnel. Screenshots confirm `Lab04-Experiment03-PreDeployment` (5:25 PM) and `Lab04-Post Grafana Install` (8:37 PM) on December 25; restore not exercised. No new NAT rules, firewall changes or resource expansion.
 
-## Execution record
+### 2. Vendor repository trust and package inspection
 
-- **Date begun:** Not started
-- **Environment / resource checks:** Pending
-- **Commands executed:** None
-- **Measured results:** None
-- **Issues / troubleshooting:** None documented
-- **Completion status:** Not verified
+Initial `apt-cache policy grafana grafana-enterprise` returned no packages; existing Grafana sources not found; `/etc/apt/keyrings` existed and was empty; curl, wget and GPG available. Official references: [Grafana APT repository](https://apt.grafana.com/) and [Debian/Ubuntu installation](https://grafana.com/docs/grafana/latest/setup-grafana/installation/debian/).
 
-## Resume here
+```bash
+cd ~/lab04-package-inspection
+curl -fsSL https://apt.grafana.com/gpg.key -o grafana-signing-key.asc
+gpg --show-keys --with-fingerprint grafana-signing-key.asc
+sudo install -m 0644 grafana-signing-key.asc /etc/apt/keyrings/grafana.asc
+sha256sum grafana-signing-key.asc /etc/apt/keyrings/grafana.asc
+echo "deb [signed-by=/etc/apt/keyrings/grafana.asc] https://apt.grafana.com stable main" | sudo tee /etc/apt/sources.list.d/grafana.list
+cat /etc/apt/sources.list.d/grafana.list
+sudo apt-get update
+apt-cache policy grafana grafana-enterprise
+```
 
-Complete and verify [Experiment 02](../experiment-02-metrics-collection/README.md) before starting. Review host and VM capacity and update this checkpoint with the first approved action.
+Key fingerprint matched the vendor-published `B53AE77BADB630A683046005963FA27710458545`; RSA 3072, created 2023-08-24, expires 2027-08-22 at inspection. Copied key hash identical, root-owned mode 0644; APT update succeeded without reported errors. Scoped trust applies to the Grafana repository. Recheck current official fingerprints/expiry when reproducing, rather than assuming these are permanent.
+
+Both editions had candidate 13.4.1; OSS chosen. Metadata: amd64, AGPLv3, dependency adduser (satisfied), download 410,418,444 bytes, installed size 1,404,663 KiB. Standard and minimal simulations each proposed only Grafana, no upgrades/removals.
+
+```bash
+apt-cache show grafana=13.4.1 | head -n 40
+apt-get -s install grafana=13.4.1
+apt-get -s --no-install-recommends install grafana=13.4.1
+apt download grafana=13.4.1
+sha256sum grafana_13.4.1_amd64.deb
+dpkg-deb -R grafana_13.4.1_amd64.deb extracted-grafana
+du -sh extracted-grafana
+find extracted-grafana -name '*.service'
+cat extracted-grafana/DEBIAN/postinst
+cat extracted-grafana/DEBIAN/prerm
+cat extracted-grafana/usr/lib/systemd/system/grafana-server.service
+cat extracted-grafana/etc/default/grafana-server
+sed -n '/^\[server\]/,/^\[/p' extracted-grafana/usr/share/grafana/conf/defaults.ini
+sed -n '/^\[server\]/,/^\[/p' extracted-grafana/usr/share/grafana/conf/sample.ini
+```
+
+Observed SHA-256 matched authenticated metadata: `df7525dc6bb7b971cc2fda58c25b9ad1823daf71954e8c2f2a57f1b2c1529850`. Initial hash command used upstream filename rather than APT's local filename and failed with file not found; corrected without re-downloading. Extracted package ~1.4 GiB. Postinst creates grafana user/group, data/log directories and configuration from sample.ini; initial install explicitly does not start the service. Upgrade behavior differs; prerm stops/disables on removal. Unit runs as grafana with systemd hardening settings. No temporary policy-rc.d required for this inspected fresh install.
+
+### 3. Controlled installation and configuration
+
+```bash
+df -hT /
+apt-get -s --no-install-recommends install ./grafana_13.4.1_amd64.deb
+sudo apt-get install --no-install-recommends ./grafana_13.4.1_amd64.deb
+dpkg-query -W grafana
+systemctl is-enabled grafana-server
+systemctl is-active grafana-server
+sudo ss -ltnp 'sport = :3000'
+sudo ls -l /etc/grafana/
+getent passwd grafana
+sudo cp -a --no-clobber /etc/grafana/grafana.ini /etc/grafana/grafana.ini.bak
+sudo nano /etc/grafana/grafana.ini
+sudo diff -u /etc/grafana/grafana.ini.bak /etc/grafana/grafana.ini
+```
+
+Local-path installation unexpectedly fetched the same repository package again (410 MB); installation succeeded, one package, version 13.4.1, service disabled/inactive, no listener. Service account UID 111, shell /bin/false. Backup created despite cp warning about non-portable no-clobber behavior (future GNU cp alternative suggested: --update=none; not tested in this session). Only the following two settings in the existing server section were uncommented/edited, with leading whitespace corrected and diff verified:
+
+```ini
+[server]
+http_addr = 127.0.0.1
+http_port = 3000
+```
+
+```bash
+sudo -u grafana test -r /etc/grafana/grafana.ini && echo "Configuration is readable"
+sudo -u grafana test -w /var/lib/grafana && echo "Data directory is writable"
+sudo systemctl daemon-reload
+sudo systemctl start grafana-server
+systemctl status grafana-server --no-pager -l
+sudo ss -ltnp 'sport = :3000'
+curl -fsS http://127.0.0.1:3000/api/health | python3 -m json.tool
+sudo ss -ltnp 'sport = :3000 or sport = :9090 or sport = :9100'
+sudo systemctl enable grafana-server
+systemctl is-enabled grafana-server prometheus prometheus-node-exporter
+systemctl is-active grafana-server prometheus prometheus-node-exporter
+systemctl --failed
+```
+
+Startup logged database migrations; first listener inspection was empty, subsequent health endpoint reported database ok/version 13.4.1, repeat socket inspection found all three loopback listeners (3000, 9090, 9100). All enabled and active, zero failed units. Grafana boot after restart not yet tested. Service state is not equivalent to application readiness.
+
+### 4. Post-installation resource checks
+
+```bash
+free -m
+uptime
+df -hT /
+systemctl show grafana-server prometheus prometheus-node-exporter --property=Id,MemoryCurrent,CPUUsageNSec,TasksCurrent
+```
+
+| Observation | Before | After |
+|---|---:|---:|
+| Available RAM (MiB) | 3449 | 3188 |
+| Used RAM (MiB) | 466 | 727 |
+| Swap used | 0 | 0 |
+| Root filesystem used | 43% | 67% |
+| Root available (rounded) | 11 GiB | 6.0 GiB |
+| Load (1 min) | 0.14 | 0.01 |
+
+Service cgroup memory after deployment: Grafana 309506048 bytes (~295.2 MiB), Prometheus 81043456 (~77.3 MiB), Node Exporter 23728128 (~22.6 MiB), ~395.1 MiB combined. Point-in-time, not sustained benchmark. Disk delta includes package downloads/extraction and other data. No allocation changes; monitor disk headroom.
+
+### 5. Browser access and data source
+
+In Windows PowerShell, separate tunnel session:
+
+```powershell
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3000:127.0.0.1:3000 labadmin
+```
+
+Browser at `http://127.0.0.1:3000`; Grafana home screen confirmed. Default credential change recommended immediately; do not publish secrets (password-change completion not independently confirmed). The connection settings were verified in the recording and screenshot; Data source name prometheus (default), URL `http://127.0.0.1:9090`, no authentication (local lab only), scrape interval 15s, Prometheus type and version 2.45.x, low cache. Save & test: "Successfully queried the Prometheus API."
+
+Explore query results:
+- `up`: two series (jobs prometheus and node), both 1.
+- `node_memory_MemAvailable_bytes / 1024^3`: approximately 3.08 GiB in recorded graph.
+- `100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)`: approximately 19.3% observed, based on available RAM.
+
+### 6. Community dashboard
+
+Imported [Node Exporter Full (ID 1860)](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) as **Lab04 - Node Exporter Full**, using data source prometheus, job node, nodename lab03-ubuntu and instance 127.0.0.1:9100. Recordings show one-hour history, 30-second refresh and populated CPU, memory, filesystem, network and disk I/O/pressure panels; observed swap 0%, root FS 67.8%, RAM used 20.9%, 2 vCPUs, root size ~19 GiB, uptime ~5.9 hours. Figures are approximate point-in-time readings, not simultaneous native-command comparisons. Optional collectors and physical sensors are not assumed available. Do not enable more collectors merely to eliminate no-data panels. Source dashboard attribution retained; user-built dashboard will be exported separately.
+
+## Completion gate and next action
+
+- [x] Deployment readiness, recovery snapshot, repository trust and package integrity.
+- [x] Controlled installation, loopback bind, health, resource measurements and boot enablement.
+- [x] SSH browser access, Prometheus data source and Explore query verification.
+- [x] Existing community dashboard imported and populated.
+- [ ] Hand-build EXEcode765 Infrastructure Overview with CPU, RAM, disk, network, uptime and scrape status.
+- [ ] Independently reconcile panels against native commands and raw data, documenting units, query windows and sampling.
+- [ ] Export hand-built dashboard configuration without secrets and document reusable technical steps, plain-English explanations and command references.
+ 
+**Resume:** Start the custom dashboard with Node Exporter scrape status (`up{job="node"}`, instant query, Stat panel), then add further metrics one at a time. This is a proposed next action, not yet performed. Experiment 03 remains in progress. Test documentation in a separate environment only when authorized; hardware identifiers, IPs, versions, disk layouts, permissions and source validation must be rediscovered rather than copied blindly.
 
 [Back to Lab 04 roadmap](../README.md)
-
-*This is a planning placeholder, not a completed experiment report.*
