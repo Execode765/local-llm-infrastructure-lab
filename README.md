@@ -1,10 +1,13 @@
 # Local LLM Infrastructure Lab
 
-**Author:** Kelli Love | EXEcode765
+**Project owner and hands-on operator:** Kelli Love | EXEcode765  
+**AI-assisted engineering tutor and documentation collaborator:** ChatGPT
+
+This repository reflects a collaborative learning process: Kelli directs the project, approves changes, runs commands and GUI actions, and supplies observed evidence; ChatGPT helps plan, explain, troubleshoot, review evidence and maintain documentation. The aim is progressively independent, repeatable administration, not a claim that the exercises were completed without assistance.
 
 Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linux server virtualization, remote administration, and infrastructure troubleshooting. The goal is to develop practical skills for systems administration, data center operations, and AI infrastructure.
 
-**Progress snapshot: December 25, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 baseline/readiness and Experiment 02 metrics collection verified; Grafana deployment and dashboard construction pending.
+**Progress snapshot: December 25, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 baseline/readiness and Experiment 02 metrics collection verified; Grafana deployed and connected to Prometheus; community dashboard verified; hand-built dashboard pending.
 
 ## Lab progress
 
@@ -13,7 +16,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 | 01 | Ollama deployment, GPU verification, storage and benchmarking | Completed | [Lab 01](labs/lab-01-ollama-setup/) |
 | 02 | Qwen inference and performance testing | Completed within available hardware limits | [Lab 02](labs/lab-02-qwen-inference/lab-02-qwen-inference.md) |
 | 03 | Ubuntu Server VM, SSH administration, controlled failure and recovery, security fundamentals | Completed within documented scope — Phase 1 and Phase 2 Experiments 01–02 verified and documented; additional optional troubleshooting exercises not claimed complete | [Phase 1](labs/lab-03-ubuntu-server/lab-03-phase-1.md) · [Phase 2 — Experiment 01: SSH Recovery](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-01-ssh-recovery.md) · [Phase 2 — Experiment 02: SSH Hardening](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) · [Command reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) |
-| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | In progress — Experiments 01–02 completed within VM scope; Experiments 03–05 not started | [Lab 04 roadmap](labs/lab-04-infrastructure-monitoring/README.md) · [Experiment 01 baseline evidence](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) · [Experiment 02 metrics collection](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) |
+| 04 | Infrastructure monitoring, dashboard-building, alerting, and optional Windows/Ollama telemetry | In progress — Experiments 01–02 completed within VM scope; Experiment 03 in progress (Grafana and community dashboard verified); Experiments 04–05 not started | [Lab 04 roadmap](labs/lab-04-infrastructure-monitoring/README.md) · [Experiment 01 baseline evidence](labs/lab-04-infrastructure-monitoring/experiment-01-baseline/README.md) · [Experiment 02 metrics collection](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) · [Experiment 03 dashboard construction](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) |
 
 ## Supplemental maintenance — December 23, 2026
 
@@ -25,7 +28,11 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 ## Lab 04 — Experiment 02 metrics collection (December 25, 2026)
 
-[Verified deployment report](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) documents package inspection, controlled service startup, Node Exporter metric reconciliation with native Linux commands, Prometheus YAML validation/troubleshooting, 15-second scraping, 7-day/1 GB retention thresholds, and SSH local forwarding to the expression browser. Both loopback targets returned `up=1`, eight samples each over two minutes, and ~3.376 GiB available RAM in browser results. Combined service memory was ~31.82 MiB in one sampled idle checkpoint. Grafana, alerting and physical/Windows/Ollama telemetry are not yet deployed.
+[Verified deployment report](labs/lab-04-infrastructure-monitoring/experiment-02-metrics-collection/README.md) documents package inspection, controlled service startup, Node Exporter metric reconciliation with native Linux commands, Prometheus YAML validation/troubleshooting, 15-second scraping, 7-day/1 GB retention thresholds, and SSH local forwarding to the expression browser. Both loopback targets returned `up=1`, eight samples each over two minutes, and ~3.376 GiB available RAM in browser results. Combined service memory was ~31.82 MiB in one sampled idle checkpoint. At that checkpoint, Grafana, alerting and physical/Windows/Ollama telemetry were not deployed.
+
+## Lab 04 — Experiment 03 Grafana deployment checkpoint (December 25, 2026)
+
+[In-progress technical record](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) documents third-party APT trust, package verification, controlled Grafana installation, loopback-only access, Prometheus integration, Explore queries and Node Exporter Full dashboard import. Hand-built dashboard construction, panel reconciliation and final export remain pending.
 
 ## Prior completed numbered activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
 
@@ -36,7 +43,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 **SSH hardening verified:** Created a pre-hardening snapshot and configuration backups; configured ED25519 key login; added a dedicated early-loading SSH server hardening snippet; passed syntax and effective-policy checks; reloaded the service; confirmed a fresh key-based login and rejection of password-only SSH access; reviewed service logs. Rollback steps are documented but were not executed. See the [technical report](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) and [plain-English lesson](concepts-explained/05-ssh-hardening-explained.md).
 
-**Next work:** Review the Experiment 02 closeout and approve Experiment 03 — Dashboard Construction (Grafana). Recheck resource headroom and preserve loopback-only access.
+**Next work:** Build and validate the hand-made dashboard in Experiment 03, then export and document it.
 
 **Command study guide:** [Lab 03 Command Reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) now includes a categorized index for diagnostics, configuration, verification, troubleshooting, recovery, and security commands, with Windows/Ubuntu context and safety labels.
 
@@ -54,7 +61,7 @@ Beginner-friendly explanations accompany the technical labs. See the [Concepts E
 
 ## Technologies
 
-Windows, PowerShell, Ollama, local LLMs, NVIDIA GPU acceleration, Oracle VirtualBox, Ubuntu Server, Linux CLI, SSH, LVM, Prometheus, Node Exporter, PromQL, Git and GitHub.
+Windows, PowerShell, Ollama, local LLMs, NVIDIA GPU acceleration, Oracle VirtualBox, Ubuntu Server, Linux CLI, SSH, LVM, Prometheus, Node Exporter, PromQL, Grafana, Git and GitHub.
 
 ## Working principles
 
@@ -63,5 +70,7 @@ Windows, PowerShell, Ollama, local LLMs, NVIDIA GPU acceleration, Oracle Virtual
 **Identify → Explain → Recommend → Document**
 
 **Let diagnostic evidence drive component replacement, rather than using component replacement as the default diagnostic method.**
+
+**Never delegate the competency being actively developed.** AI assistance supports deliberate hands-on practice; the documentation is designed for future independent reproduction, with environment-specific values discovered and verified rather than blindly copied.
 
 Each lab records its objectives, environment, commands, actual observations, troubleshooting, operational implications, and lessons learned. This repository documents hands-on experiments, not claimed production deployments. Planned work is clearly distinguished from completed results.
