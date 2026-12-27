@@ -1,6 +1,6 @@
 # Lab 04 — Experiment 03: Dashboard Construction
 
-**Status:** In progress — Grafana deployment, data source, Explore queries and community dashboard verified; hand-built dashboard underway (three panels observed).  
+**Status:** In progress — Grafana deployment, data source, Explore queries and community dashboard verified; nine hand-built panels observed; operational baseline reconciled qualitatively; final save/export and snapshot pending.  
 **Last verified checkpoint:** December 26, 2026 (Indiana local time; guest logs use UTC).  
 **Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator, with ChatGPT as an AI-assisted engineering tutor and documentation collaborator. The operator approves changes, executes commands, performs GUI actions and reports evidence; ChatGPT assists with planning, interpretation, troubleshooting and documentation. No claim of unaided execution or autonomous AI administration.
 
@@ -137,9 +137,21 @@ Explore query results:
 Imported [Node Exporter Full (ID 1860)](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) as **Lab04 - Node Exporter Full**, using data source prometheus, job node, nodename lab03-ubuntu and instance 127.0.0.1:9100. Recordings show one-hour history, 30-second refresh and populated CPU, memory, filesystem, network and disk I/O/pressure panels; observed swap 0%, root FS 67.8%, RAM used 20.9%, 2 vCPUs, root size ~19 GiB, uptime ~5.9 hours. Figures are approximate point-in-time readings, not simultaneous native-command comparisons. Optional collectors and physical sensors are not assumed available. Do not enable more collectors merely to eliminate no-data panels. Source dashboard attribution retained; user-built dashboard will be exported separately.
 
 ## Custom dashboard checkpoint — December 26, 2026
-Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings confirm two Stat panels (Node Exporter Status and Prometheus Status), both green UP; Instant, Prometheus data source, value mappings and UNKNOWN fallback configured. CPU Utilization Time series panel uses `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))`, Range query, Percent (0-100), and displayed 0–100% scale. Initial accidental value mappings for Unit/Min/Max produced incorrect axis labels; corrected using Standard options. Rough visual CPU estimates: 10–12% through much of the displayed six-hour interval, peak near 40%. Synchronized reconciliation, failure-state testing and export remain pending. Dashboard is shown in edit mode; final save persistence has not yet been rechecked.
+Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings confirm two Stat panels (Node Exporter Status and Prometheus Status), both green UP; Instant, Prometheus data source, value mappings and UNKNOWN fallback configured. CPU Utilization Time series panel uses `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))`, Range query, Percent (0-100), and displayed 0–100% scale. Initial accidental value mappings for Unit/Min/Max produced incorrect axis labels; corrected using Standard options. Rough visual CPU estimates: 10–12% through much of the displayed six-hour interval, peak near 40%. Subsequent recordings show all nine custom panels with live data; dashboard remained in edit mode, so final save and reopen verification is pending.
 
-Study resource: [PromQL Reference & Query Construction Guide](../promql-reference.md) — bidirectional native Linux/metric reference, query construction, validation, and panel configuration. Examples not yet executed are explicitly identified as study references.
+| Panel | Visualization | Query mode and metric/interpretation | Display settings |
+|---|---|---|---|
+| Prometheus Status | Stat | Instant, `up{job="prometheus"}` | 1 UP green, 0 Down red; unknown fallback |
+| Node Exporter Status | Stat | Instant, `up{job="node"}` | Same status mappings |
+| CPU Utilization | Time series | Range, non-idle fraction via rate over 5m | Percent 0–100 |
+| Memory Utilization | Time series | Range, 100 × (1 − available/total) | Percent 0–100 |
+| Available Memory | Stat | Instant, available bytes / 1024^3 | GiB |
+| Root Filesystem Utilization | Gauge | Instant, 100 × (1 − available/size), mountpoint / | Percent 0–100, absolute thresholds 75 yellow/90 red |
+| System Uptime | Stat | Instant, time() − boot time | Duration (seconds input) |
+| System Load Average | Time series | Range, node_load1, node_load5, node_load15 | 1-, 5-, 15-minute legends; nonnegative load |
+| Network Throughput | Time series | Range, receive and transmit bytes counters via rate over 5m; enp0s3 | B/s, Receive (RX) and Transmit (TX) legends |
+
+Final recording shows last 30 minutes and 30-second refresh; Prometheus scrape interval 15s. [Operational evaluation](operational-evaluation.md) preserves the native commands, comparison chart, CPU and network calculations, and timing/definition limitations. Native verification shows three active services, zero failed units, 3221 MiB available memory, 67% df utilization, 1:41 uptime, 0.16/0.12/0.10 load and zero NIC errors/drops. Follow-up native CPU mean 4.6% non-idle (five one-second reports); nominal network RX/TX 472/319.73 B/s. These support qualitative consistency with Grafana, not synchronized numerical equivalence. [PromQL study guide](../promql-reference.md) holds exact expressions and [concepts explained](../../../concepts-explained/06-infrastructure-monitoring-explained.md) provides plain-English context.
 
 ## Completion gate and next action
 
@@ -147,10 +159,12 @@ Study resource: [PromQL Reference & Query Construction Guide](../promql-referenc
 - [x] Controlled installation, loopback bind, health, resource measurements and boot enablement.
 - [x] SSH browser access, Prometheus data source and Explore query verification.
 - [x] Existing community dashboard imported and populated.
-- [ ] Hand-build EXEcode765 Infrastructure Overview with CPU, RAM, disk, network, uptime and scrape status.
-- [ ] Independently reconcile panels against native commands and raw data, documenting units, query windows and sampling.
-- [ ] Export hand-built dashboard configuration without secrets and document reusable technical steps, plain-English explanations and command references.
- 
-**Resume:** Verify save persistence and construct Memory Utilization next; then continue remaining panels, including network per objective. Experiment 03 remains in progress. Test documentation in a separate environment only when authorized; hardware identifiers, IPs, versions, disk layouts, permissions and source validation must be rediscovered rather than copied blindly.
+- [x] Hand-build EXEcode765 Infrastructure Overview (nine panels observed).
+- [x] Native baseline and qualitative dashboard reconciliation documented, including units, timing limitations and CPU/network counter arithmetic.
+- [ ] Save, exit edit mode and reopen to verify dashboard persistence and settings.
+- [ ] Export sanitized hand-built dashboard JSON and review for portability.
+- [ ] Create and verify final recovery snapshot.
+
+**Resume:** Save and reopen dashboard, export sanitized JSON, then final snapshot and documentation closure. Exact synchronized comparison and failure-state testing have not been performed; alerting belongs to Experiment 04. Experiment 03 remains in progress. No scope expansion or physical-node changes authorized.
 
 [Back to Lab 04 roadmap](../README.md)
