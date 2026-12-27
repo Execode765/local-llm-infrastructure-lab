@@ -1,6 +1,6 @@
 # Lab 04 — Experiment 03: Dashboard Construction
 
-**Status:** In progress — Grafana deployment, data source, Explore queries and community dashboard verified; nine hand-built panels observed; operational baseline reconciled qualitatively; final save/export and snapshot pending.  
+**Status:** Completed within approved VM scope — Grafana deployed, nine hand-built panels verified, native baseline qualitatively reconciled, dashboard persistence confirmed by operator, exports reviewed, recovery checkpoint created.  
 **Last verified checkpoint:** December 26, 2026 (Indiana local time; guest logs use UTC).  
 **Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator, with ChatGPT as an AI-assisted engineering tutor and documentation collaborator. The operator approves changes, executes commands, performs GUI actions and reports evidence; ChatGPT assists with planning, interpretation, troubleshooting and documentation. No claim of unaided execution or autonomous AI administration.
 
@@ -137,7 +137,7 @@ Explore query results:
 Imported [Node Exporter Full (ID 1860)](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) as **Lab04 - Node Exporter Full**, using data source prometheus, job node, nodename lab03-ubuntu and instance 127.0.0.1:9100. Recordings show one-hour history, 30-second refresh and populated CPU, memory, filesystem, network and disk I/O/pressure panels; observed swap 0%, root FS 67.8%, RAM used 20.9%, 2 vCPUs, root size ~19 GiB, uptime ~5.9 hours. Figures are approximate point-in-time readings, not simultaneous native-command comparisons. Optional collectors and physical sensors are not assumed available. Do not enable more collectors merely to eliminate no-data panels. Source dashboard attribution retained; user-built dashboard will be exported separately.
 
 ## Custom dashboard checkpoint — December 26, 2026
-Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings confirm two Stat panels (Node Exporter Status and Prometheus Status), both green UP; Instant, Prometheus data source, value mappings and UNKNOWN fallback configured. CPU Utilization Time series panel uses `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))`, Range query, Percent (0-100), and displayed 0–100% scale. Initial accidental value mappings for Unit/Min/Max produced incorrect axis labels; corrected using Standard options. Rough visual CPU estimates: 10–12% through much of the displayed six-hour interval, peak near 40%. Subsequent recordings show all nine custom panels with live data; dashboard remained in edit mode, so final save and reopen verification is pending (export observed subsequently).
+Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings confirm two Stat panels (Node Exporter Status and Prometheus Status), both green UP; Instant, Prometheus data source, value mappings and UNKNOWN fallback configured. CPU Utilization Time series panel uses `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))`, Range query, Percent (0-100), and displayed 0–100% scale. Initial accidental value mappings for Unit/Min/Max produced incorrect axis labels; corrected using Standard options. Rough visual CPU estimates: 10–12% through much of the displayed six-hour interval, peak near 40%. Subsequent recordings show all nine custom panels with live data; dashboard was initially observed in edit mode; operator subsequently confirmed save/reopen persistence at final checkpoint.
 
 | Panel | Visualization | Query mode and metric/interpretation | Display settings |
 |---|---|---|---|
@@ -195,10 +195,16 @@ For future authorized import, use a separate test folder/name, choose the intend
 - [x] Existing community dashboard imported and populated.
 - [x] Hand-build EXEcode765 Infrastructure Overview (nine panels observed).
 - [x] Native baseline and qualitative dashboard reconciliation documented, including units, timing limitations and CPU/network counter arithmetic.
-- [ ] Save, exit edit mode and reopen to verify dashboard persistence and settings.
+- [x] Save, exit edit mode and reopen to verify dashboard persistence and settings (operator confirmation).
 - [x] Export both dashboard models, record sizes/hashes and validate JSON; static review and repository copy of Classic export complete (import not tested).
-- [ ] Create and verify final recovery snapshot.
+- [x] Create and verify final recovery snapshot (VirtualBox Manager screenshot).
 
-**Resume:** Confirm saved dashboard by reopening; then final recovery snapshot and documentation closure. Export and static review complete; import validation remains a future authorized test. Exact synchronized comparison and failure-state testing have not been performed; alerting belongs to Experiment 04. Experiment 03 remains in progress. No scope expansion or physical-node changes authorized.
+## Final recovery checkpoint — December 26, 2026
+
+Operator confirmed dashboard save/reopen persistence and supplied a VirtualBox Manager screenshot showing the running VM **Local-LLM-Lab03-Ubuntu** and new snapshot **Lab04-Experiment03-PostDeployment**, taken December 26, 2026 at 9:46 PM EST (December 27 02:46 UTC, minute precision). Snapshot tree shows the new checkpoint following Lab04-Post Grafana Install, with the current state beneath it. Snapshot creation is verified; restore not exercised. The host-side JSON exports are separate files outside the VM snapshot.
+
+**Closure:** Experiment 03 completed within its approved VM scope. Export and static review complete; cross-instance import, snapshot restore, historical persistence across reboot and exact synchronized CPU/network comparison not tested. Failure-state and alert testing belong to [Experiment 04](../experiment-04-alerts-troubleshooting/README.md), not started. No scope expansion or physical-node changes authorized.
+
+**Next action:** Review Experiment 04 plan and perform a read-only host/VM readiness check before any separately approved alert configuration or controlled failure test.
 
 [Back to Lab 04 roadmap](../README.md)
