@@ -137,7 +137,7 @@ Explore query results:
 Imported [Node Exporter Full (ID 1860)](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) as **Lab04 - Node Exporter Full**, using data source prometheus, job node, nodename lab03-ubuntu and instance 127.0.0.1:9100. Recordings show one-hour history, 30-second refresh and populated CPU, memory, filesystem, network and disk I/O/pressure panels; observed swap 0%, root FS 67.8%, RAM used 20.9%, 2 vCPUs, root size ~19 GiB, uptime ~5.9 hours. Figures are approximate point-in-time readings, not simultaneous native-command comparisons. Optional collectors and physical sensors are not assumed available. Do not enable more collectors merely to eliminate no-data panels. Source dashboard attribution retained; user-built dashboard will be exported separately.
 
 ## Custom dashboard checkpoint — December 26, 2026
-Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings confirm two Stat panels (Node Exporter Status and Prometheus Status), both green UP; Instant, Prometheus data source, value mappings and UNKNOWN fallback configured. CPU Utilization Time series panel uses `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))`, Range query, Percent (0-100), and displayed 0–100% scale. Initial accidental value mappings for Unit/Min/Max produced incorrect axis labels; corrected using Standard options. Rough visual CPU estimates: 10–12% through much of the displayed six-hour interval, peak near 40%. Subsequent recordings show all nine custom panels with live data; dashboard remained in edit mode, so final save and reopen verification is pending.
+Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings confirm two Stat panels (Node Exporter Status and Prometheus Status), both green UP; Instant, Prometheus data source, value mappings and UNKNOWN fallback configured. CPU Utilization Time series panel uses `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))`, Range query, Percent (0-100), and displayed 0–100% scale. Initial accidental value mappings for Unit/Min/Max produced incorrect axis labels; corrected using Standard options. Rough visual CPU estimates: 10–12% through much of the displayed six-hour interval, peak near 40%. Subsequent recordings show all nine custom panels with live data; dashboard remained in edit mode, so final save and reopen verification is pending (export observed subsequently).
 
 | Panel | Visualization | Query mode and metric/interpretation | Display settings |
 |---|---|---|---|
@@ -153,6 +153,40 @@ Operator-built **EXEcode765 Infrastructure Overview**. Screenshots/recordings co
 
 Final recording shows last 30 minutes and 30-second refresh; Prometheus scrape interval 15s. [Operational evaluation](operational-evaluation.md) preserves the native commands, comparison chart, CPU and network calculations, and timing/definition limitations. Native verification shows three active services, zero failed units, 3221 MiB available memory, 67% df utilization, 1:41 uptime, 0.16/0.12/0.10 load and zero NIC errors/drops. Follow-up native CPU mean 4.6% non-idle (five one-second reports); nominal network RX/TX 472/319.73 B/s. These support qualitative consistency with Grafana, not synchronized numerical equivalence. [PromQL study guide](../promql-reference.md) holds exact expressions and [concepts explained](../../../concepts-explained/06-infrastructure-monitoring-explained.md) provides plain-English context.
 
+## Dashboard export and static configuration review — December 26, 2026
+
+Operator exported two files to the Windows F: drive (Grafana Export Files folder). Both passed PowerShell ConvertFrom-Json and had SHA-256 fingerprints recorded. The portable file was uploaded and independently matched in size and hash; the native file was not uploaded or independently inspected.
+
+| Original export | Model | Bytes | SHA-256 |
+|---|---|---:|---|
+| EXEcode765-Infrastructure-Overview-v1.0-native.json | V2 Resource | 38300 | a5230cfd706228a8ebf8afb14a4ff8e561f3723003a557163302c5138f2459b9 |
+| EXEcode765-Infrastructure-Overview-v1.0-portable.json | Classic, share with another instance | 23359 | 363c59363aa2522ac13983cdf2407a4bc2960273e5914d37f01dcfb80303db1c |
+
+Executed on Windows PowerShell:
+
+```powershell
+Get-ChildItem "F:\Grafana Export Files" -Filter *.json
+Get-ChildItem "F:\Grafana Export Files" -Filter *.json |
+    Get-FileHash -Algorithm SHA256
+Get-ChildItem "F:\Grafana Export Files" -Filter *.json |
+    ForEach-Object {
+        try {
+            $null = Get-Content -LiteralPath $_.FullName -Raw |
+                ConvertFrom-Json -ErrorAction Stop
+            Write-Host "$($_.Name): VALID JSON" -ForegroundColor Green
+        }
+        catch {
+            Write-Host "$($_.Name): INVALID JSON" -ForegroundColor Red
+        }
+    }
+```
+
+Portable export inspection: all nine panels and **12** PromQL expressions (seven single-query panels, one three-query panel, one two-query panel), schemaVersion 42, Grafana 13.4.1, refresh 30s, range now-30m to now, status value mappings, root gauge thresholds 75/90, and query labels/units preserved. No credentials, keys, tokens, or private URLs observed in the inspected file. One stale Node Exporter legend override contained a loopback instance label; the Prometheus status panel lacked an explicit data source reference.
+
+The [reviewed Classic JSON](dashboards/EXEcode765-Infrastructure-Overview-v1.0-portable-reviewed.json) is a derived repository copy, not the byte-identical original. Changes: explicitly bind Prometheus Status and its query to the existing `${DS_PROMETHEUS}` input; remove the stale instance-specific Node Exporter series-visibility override (empty properties); omit source dashboard UID and reset version to 0 to avoid carrying the original identity into a new installation. No panel titles, queries, grid positions, units or thresholds changed. Reviewed copy parsed successfully, 23088 bytes, SHA-256 `d7d78b341299faf25e8890340516f06696e281ece9d59548c3725591fd8a7194`. Original files unchanged.
+
+For future authorized import, use a separate test folder/name, choose the intended Prometheus data source, avoid overwriting an existing dashboard, and confirm each panel populates before relying on it. Network queries still filter device enp0s3, and queries depend on job labels node/prometheus and root mountpoint /. Discover the destination environment's labels and interface names and adapt as needed. Multiple-node selection is not implemented. Classic export is intended for portability, not guaranteed cross-version compatibility. Actual import/reconstruction has **not** been tested. JSON contains configuration rather than historical samples or service credentials. Keep a second backup on another physical medium when available; the current copies share the VM's storage drive.
+
 ## Completion gate and next action
 
 - [x] Deployment readiness, recovery snapshot, repository trust and package integrity.
@@ -162,9 +196,9 @@ Final recording shows last 30 minutes and 30-second refresh; Prometheus scrape i
 - [x] Hand-build EXEcode765 Infrastructure Overview (nine panels observed).
 - [x] Native baseline and qualitative dashboard reconciliation documented, including units, timing limitations and CPU/network counter arithmetic.
 - [ ] Save, exit edit mode and reopen to verify dashboard persistence and settings.
-- [ ] Export sanitized hand-built dashboard JSON and review for portability.
+- [x] Export both dashboard models, record sizes/hashes and validate JSON; static review and repository copy of Classic export complete (import not tested).
 - [ ] Create and verify final recovery snapshot.
 
-**Resume:** Save and reopen dashboard, export sanitized JSON, then final snapshot and documentation closure. Exact synchronized comparison and failure-state testing have not been performed; alerting belongs to Experiment 04. Experiment 03 remains in progress. No scope expansion or physical-node changes authorized.
+**Resume:** Confirm saved dashboard by reopening; then final recovery snapshot and documentation closure. Export and static review complete; import validation remains a future authorized test. Exact synchronized comparison and failure-state testing have not been performed; alerting belongs to Experiment 04. Experiment 03 remains in progress. No scope expansion or physical-node changes authorized.
 
 [Back to Lab 04 roadmap](../README.md)
