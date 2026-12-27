@@ -14,6 +14,8 @@ Plain-English companion guides to the [Local LLM Infrastructure Lab](../README.m
 4. [What Happens When SSH Stops Working?](04-ssh-failure-and-recovery.md) — companion to [Lab 03 Phase 2, Experiment 01](../labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-01-ssh-recovery.md).
 5. [Why Is an SSH Key Safer Than Just a Password?](05-ssh-hardening-explained.md) — companion to [Lab 03 Phase 2, Experiment 02](../labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md).
 
+6. [How Does a Computer Tell Us How Healthy It Is?](06-infrastructure-monitoring-explained.md) — companion to [Lab 04 operational evaluation](../labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/operational-evaluation.md).
+
 ## Format for future guides
 
 Each new guide follows the approved Lesson 01 format:
