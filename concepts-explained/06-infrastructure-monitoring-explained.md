@@ -48,7 +48,7 @@ The relationship works in both directions as a learning practice. Start with a L
 - [Operational evaluation chart and native evidence](../labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/operational-evaluation.md)
 - [PromQL reference and command study guide](../labs/lab-04-infrastructure-monitoring/promql-reference.md)
 
-Dashboard construction and baseline reconciliation observed; final save verification, export and snapshot are pending. No claim of production deployment or completed alerting.
+Dashboard construction and baseline reconciliation observed; save/reopen confirmed by operator, exports reviewed and final recovery snapshot verified. Experiment 03 complete within VM scope; import and restore not tested. No claim of production deployment or completed alerting.
 
 ## 9. AI-Assisted Educational Documentation
 
