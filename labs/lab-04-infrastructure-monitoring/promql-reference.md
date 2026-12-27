@@ -82,7 +82,7 @@ ip -s link show enp0s3
 - TX: (2943847 − 2939051) / 15 = approximately 319.73 B/s.
 - Native CPU sampling and two-point network calculations are not the same window or algorithm as five-minute PromQL rate. Exact synchronized equivalence not established.
 - For root gauge use Percent (0-100), min 0, max 100, absolute threshold 75 yellow and 90 red (visual only). For load and networking, Time series / Range, min 0, max automatic; load unit none, network bytes/sec. Use custom legends for the three load averages and RX/TX.
-- Save persistence, JSON export, failure tests and final snapshot remain pending. See [plain-English concepts](../../concepts-explained/06-infrastructure-monitoring-explained.md).
+- Save persistence confirmed by operator, JSON export reviewed, final snapshot verified; see [engineering record](experiment-03-dashboard-construction/README.md). Import, restore and failure tests not performed. See [plain-English concepts](../../concepts-explained/06-infrastructure-monitoring-explained.md).
 
 ## Resources
 - [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
