@@ -7,7 +7,7 @@ This repository reflects a collaborative learning process: Kelli directs the pro
 
 Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linux server virtualization, remote administration, and infrastructure troubleshooting. The goal is to develop practical skills for systems administration, data center operations, and AI infrastructure.
 
-**Progress snapshot: December 26, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 baseline/readiness and Experiment 02 metrics collection verified; Grafana deployed and connected to Prometheus; community dashboard verified; nine custom panels observed and native baseline reconciled; final save/export and snapshot pending.
+**Progress snapshot: December 26, 2026** — Labs 01, 02, and 03 completed within documented scopes. Lab 04 is in progress: Experiment 01 baseline/readiness and Experiment 02 metrics collection verified; Grafana deployed and connected to Prometheus; community dashboard verified; nine custom panels observed and native baseline reconciled; export and static review complete; save/reopen and snapshot pending.
 
 ## Lab progress
 
@@ -32,7 +32,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 ## Lab 04 — Experiment 03 Grafana deployment checkpoint (December 25, 2026)
 
-[In-progress technical record](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) documents third-party APT trust, package verification, controlled Grafana installation, loopback-only access, Prometheus integration, Explore queries and Node Exporter Full dashboard import. All nine custom panels observed on December 26; [operational evaluation chart and native evidence](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/operational-evaluation.md) record the CPU, RAM, disk, uptime, load, network and service checks with timing limitations. Save persistence, final export and snapshot remain pending. [Plain-English monitoring lesson](concepts-explained/06-infrastructure-monitoring-explained.md) explains the full telemetry chain. [PromQL Reference & Query Construction Guide](labs/lab-04-infrastructure-monitoring/promql-reference.md) links native Linux diagnostics and PromQL.
+[In-progress technical record](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/README.md) documents third-party APT trust, package verification, controlled Grafana installation, loopback-only access, Prometheus integration, Explore queries and Node Exporter Full dashboard import. All nine custom panels observed on December 26; [operational evaluation chart and native evidence](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/operational-evaluation.md) record the CPU, RAM, disk, uptime, load, network and service checks with timing limitations. Both exports passed JSON parsing; the portable export matched the recorded SHA-256 and a [reviewed dashboard JSON](labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/dashboards/EXEcode765-Infrastructure-Overview-v1.0-portable-reviewed.json) is published. Import not tested; save/reopen and final snapshot remain pending. [Plain-English monitoring lesson](concepts-explained/06-infrastructure-monitoring-explained.md) explains the full telemetry chain. [PromQL Reference & Query Construction Guide](labs/lab-04-infrastructure-monitoring/promql-reference.md) links native Linux diagnostics and PromQL.
 
 ## Prior completed numbered activity: Lab 03 — Phase 2, Experiment 02: SSH Hardening
 
@@ -43,7 +43,7 @@ Hands-on portfolio documenting local LLM deployment, GPU inference testing, Linu
 
 **SSH hardening verified:** Created a pre-hardening snapshot and configuration backups; configured ED25519 key login; added a dedicated early-loading SSH server hardening snippet; passed syntax and effective-policy checks; reloaded the service; confirmed a fresh key-based login and rejection of password-only SSH access; reviewed service logs. Rollback steps are documented but were not executed. See the [technical report](labs/lab-03-ubuntu-server/lab-03-phase-2-experiment-02-ssh-hardening.md) and [plain-English lesson](concepts-explained/05-ssh-hardening-explained.md).
 
-**Next work:** Verify saved dashboard persistence, export sanitized JSON, and create the final recovery snapshot for Experiment 03.
+**Next work:** Verify saved dashboard persistence and create final recovery snapshot for Experiment 03. Dashboard export and static review complete; import not tested.
 
 **Command study guide:** [Lab 03 Command Reference](labs/lab-03-ubuntu-server/lab-03-command-reference.md) now includes a categorized index for diagnostics, configuration, verification, troubleshooting, recovery, and security commands, with Windows/Ubuntu context and safety labels.
 
