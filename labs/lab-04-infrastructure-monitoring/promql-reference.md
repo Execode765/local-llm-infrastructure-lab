@@ -25,7 +25,7 @@ Examples assume Lab 04 job labels `node` and `prometheus`. Rediscover them when 
 |---|---|---|---|
 | Is the node scrape successful? | `systemctl is-active prometheus-node-exporter`; `curl -fsS http://127.0.0.1:9100/metrics` | `up{job="node"}` | 1 or 0 |
 | Is Prometheus self-scraping? | `systemctl is-active prometheus`; `curl -fsS http://127.0.0.1:9090/-/ready` | `up{job="prometheus"}` | 1 or 0 |
-| CPU non-idle time | `top`; `cat /proc/stat` | `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))` | percent, includes iowait and steal |
+| CPU non-idle time | `vmstat 1 6`; `top`; `cat /proc/stat` | `100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))` | percent, includes iowait and steal |
 | Total memory | `free -b`; `cat /proc/meminfo` | `node_memory_MemTotal_bytes{job="node"}` | bytes |
 | Available memory | `free -b` | `node_memory_MemAvailable_bytes{job="node"} / 1024^3` | GiB |
 | Memory utilization (availability-based) | `free -b` | `100 * (1 - node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"})` | percent |
@@ -34,8 +34,8 @@ Examples assume Lab 04 job labels `node` and `prometheus`. Rediscover them when 
 | Root capacity unavailable | `df -B1 /` | `100 * (1 - node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"})` | percent; includes reserved blocks |
 | Uptime | `uptime`; `cat /proc/uptime` | `time() - node_boot_time_seconds{job="node"}` | seconds |
 | Load averages | `uptime`; `cat /proc/loadavg` | `node_load1{job="node"}`, `node_load5{job="node"}`, `node_load15{job="node"}` | load, not percent |
-| Network receive rate | `ip -s link show enp0s3` | `rate(node_network_receive_bytes_total{job="node",device="enp0s3"}[5m])` | B/s |
-| Network transmit rate | `ip -s link show enp0s3` | `rate(node_network_transmit_bytes_total{job="node",device="enp0s3"}[5m])` | B/s |
+| Network receive rate | `ip -s link show enp0s3` twice, 15s nominal apart | `rate(node_network_receive_bytes_total{job="node",device="enp0s3"}[5m])` | B/s |
+| Network transmit rate | `ip -s link show enp0s3` twice, 15s nominal apart | `rate(node_network_transmit_bytes_total{job="node",device="enp0s3"}[5m])` | B/s |
 
 Notes: Linux `df` Use% generally uses used/(used+available), with used=size-free, not the capacity-unavailable expression above. For a df-like percentage before rounding, use:
 ```promql
@@ -67,7 +67,22 @@ For CPU/memory percentage graphs: Time series, Range, Code, Standard options Uni
 6. Save the dashboard and export a sanitized configuration when the lab reaches that gate. No passwords, SSH private keys, or sensitive host details in public documentation.
 
 ## Evidence vs reference
-By December 26, operator screenshots/recordings showed working Node Exporter and Prometheus Stat panels (UP) and a CPU time-series graph with percent formatting. CPU graph visually showed roughly 10–12% for much of the six-hour period and a peak near 40%; no independent synchronized comparison yet. Memory availability and utilization queries were previously demonstrated in Explore; the remaining custom panels and failure-path checks are not yet verified. Other example queries above are study references, not completed experiments.
+By December 26, operator screenshots and recordings showed all nine custom panels populated. Native comparison was completed as a qualitative baseline: see [Operational Evaluation — Native Linux to Grafana](experiment-03-dashboard-construction/operational-evaluation.md) for the full **command / Linux output / Grafana output / evaluation** matrix, raw observed values and limitations.
+
+### Worked CPU and network examples (executed)
+```bash
+vmstat 1 6
+ip -s link show enp0s3
+sleep 15
+ip -s link show enp0s3
+```
+
+- CPU: skip the first report (average since boot for CPU fields), calculate 100 minus id for each remaining report: 11, 3, 3, 1, 5%; mean 4.6%. Non-idle includes I/O wait and steal.
+- RX: (5064740 − 5057660) / 15 = approximately 472 B/s.
+- TX: (2943847 − 2939051) / 15 = approximately 319.73 B/s.
+- Native CPU sampling and two-point network calculations are not the same window or algorithm as five-minute PromQL rate. Exact synchronized equivalence not established.
+- For root gauge use Percent (0-100), min 0, max 100, absolute threshold 75 yellow and 90 red (visual only). For load and networking, Time series / Range, min 0, max automatic; load unit none, network bytes/sec. Use custom legends for the three load averages and RX/TX.
+- Save persistence, JSON export, failure tests and final snapshot remain pending. See [plain-English concepts](../../concepts-explained/06-infrastructure-monitoring-explained.md).
 
 ## Resources
 - [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
