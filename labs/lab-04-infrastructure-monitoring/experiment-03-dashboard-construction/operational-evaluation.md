@@ -95,3 +95,37 @@ Use the [PromQL reference](../promql-reference.md) for exact corresponding expre
 ## Interpretation and remaining gates
 
 Nine custom panels are visible and populated. Native checks and dashboard observations support a healthy low-demand VM checkpoint, not a sustained performance benchmark or a fault-injection test. Exact synchronized CPU/network equivalence, historical persistence after reboot, failure-state behavior and alert delivery remain unverified. Subsequent operator confirmation of save/reopen, reviewed JSON export and final snapshot verification closed Experiment 03 within its VM scope; see [engineering record](README.md) for the closure evidence. Cross-instance import and restore not tested. No physical-node instrumentation or alerting changes authorized here.
+
+## Extended operational baseline — December 27, 2026
+
+Operator left the VM running overnight. Native checkpoint: 2026-12-27 17:32:27 UTC (12:32:27 EST); operator recording approximately 12:35 EST, dashboard Last 30 minutes, refresh 30 seconds. Follow-up samples are not precisely time-aligned. No fault injection or configuration changes.
+
+| Metric / native command | Previous checkpoint | Extended checkpoint | Dashboard / interpretation |
+|---|---:|---:|---|
+| Uptime — `uptime` | 1h 41m | 18h 24m | 18.45 h (~18h 27m) in later recording, consistent |
+| Load — `uptime` | 0.16/0.12/0.10 | 0.09/0.09/0.09 | Low 1/5/15-minute load, not CPU percent |
+| RAM total — `free -m` | 3915 MiB | 3915 MiB | Two checkpoints, same guest capacity |
+| RAM used — `free -m` | 694 MiB | 693 MiB | Stable at checkpoints |
+| RAM free — `free -m` | 2144 MiB | 1706 MiB | Free decreased as cache grew |
+| RAM buff/cache — `free -m` | 1297 MiB | 1746 MiB | +449 MiB |
+| RAM available — `free -m` | 3221 MiB | 3222 MiB (~3.15 GiB) | Availability-based utilization ~17.7%, graph roughly 18% |
+| Swap — `free -m` | 0 MiB | 0 of 3914 MiB | No swap use observed |
+| Root — `df -hT /` | 67% | 67%; 19G size, 12G used, 6.0G available | Rounded values; not proof zero growth |
+| vCPUs — `nproc` | 2 | 2 | VM scope |
+| CPU non-idle — `vmstat 1 6` | 4.6% mean | 2.0% mean | Grafana roughly 8–10% across recent graph; different windows, exact difference unresolved |
+| Network RX — two `ip -s link show enp0s3` readings | 472 B/s | 866.93 B/s | Graph end roughly 800 B/s; similar magnitude, not synchronized |
+| Network TX — same | 319.73 B/s | 559.73 B/s | Graph end roughly 450 B/s; similar magnitude, not synchronized |
+| NIC RX/TX errors/drops | 0 | 0 | Native observations |
+| `systemctl is-active grafana-server prometheus prometheus-node-exporter` | 3 active | 3 active | Prometheus and Node Exporter UP; Grafana accessible |
+| `systemctl --failed` | 0 | 0 | Native check |
+
+Executed same read-only command sequence as above. Selected CPU idle values: first (since boot) 98%; five one-second intervals 97, 98, 98, 99, 98%; non-idle 3, 2, 2, 1, 2%, arithmetic mean 2.0%. All five intervals had zero reported I/O wait, steal, swap-in/out.
+
+| Counter | First | Second | Delta | Nominal 15-second rate |
+|---|---:|---:|---:|---:|
+| RX bytes | 31730701 | 31743705 | 13004 | 866.93 B/s |
+| TX bytes | 18493414 | 18501810 | 8396 | 559.73 B/s |
+| RX packets | 353388 | 353561 | 173 | 11.53 packets/s |
+| TX packets | 182522 | 182611 | 89 | 5.93 packets/s |
+
+The recording confirms a populated 30-minute history, both target indicators UP, uptime, CPU/memory/load and network telemetry. Uptime confirms elapsed guest runtime, not uninterrupted scrape success throughout 18 hours. Two baseline checkpoints do not prove long-term stability, absence of leaks, or synchronized metric equality. For exact comparison, align native sampling and PromQL evaluation windows and confirm panel query/unit. See [Experiment 04 readiness](../experiment-04-alerts-troubleshooting/README.md) for subsequent storage, listeners and alerting inventory.
