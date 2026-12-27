@@ -84,6 +84,14 @@ ip -s link show enp0s3
 - For root gauge use Percent (0-100), min 0, max 100, absolute threshold 75 yellow and 90 red (visual only). For load and networking, Time series / Range, min 0, max automatic; load unit none, network bytes/sec. Use custom legends for the three load averages and RX/TX.
 - Save persistence confirmed by operator, JSON export reviewed, final snapshot verified; see [engineering record](experiment-03-dashboard-construction/README.md). Import, restore and failure tests not performed. See [plain-English concepts](../../concepts-explained/06-infrastructure-monitoring-explained.md).
 
+### Extended baseline and alert inventory (December 27, executed)
+
+- CPU: five one-second non-idle reports 3, 2, 2, 1, 2%; mean 2.0%, excluding since-boot report.
+- RX: (31743705 − 31730701) / 15 ≈ 866.93 B/s; TX: (18501810 − 18493414) / 15 ≈ 559.73 B/s. Nominal interval, not exact PromQL rate equivalence.
+- See [extended operational baseline](experiment-03-dashboard-construction/operational-evaluation.md#extended-operational-baseline--december-27-2026) for raw values and comparison.
+- Read-only alert inventory: `curl -fsS http://127.0.0.1:9090/api/v1/rules` and `curl -fsS http://127.0.0.1:9090/api/v1/alertmanagers` (pipe to `python3 -m json.tool`). Both returned success with empty group/endpoint lists. These APIs do not inventory Grafana-managed rules. See [readiness record](experiment-04-alerts-troubleshooting/README.md).
+- A scrape status of zero, an absent series, and a data source error have distinct meanings. Alert configuration and failure-state testing are still pending.
+
 ## Resources
 - [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
 - [Prometheus Node Exporter guide](https://prometheus.io/docs/guides/node-exporter/)
