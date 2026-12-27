@@ -26,7 +26,7 @@ Verify service restoration, alert resolution, and no lingering load; document li
 
 ## Resume here
 
-Complete and verify [Experiment 03](../experiment-03-dashboard-construction/README.md) before starting. Review host and VM capacity and update this checkpoint with the first approved action.
+[Experiment 03](../experiment-03-dashboard-construction/README.md) closed December 26, 2026; final recovery snapshot Lab04-Experiment03-PostDeployment verified (restore not tested). Review host and VM capacity, existing alerting configuration and proposed bounded test before any authorized change. No Experiment 04 execution yet.
 
 [Back to Lab 04 roadmap](../README.md)
 
