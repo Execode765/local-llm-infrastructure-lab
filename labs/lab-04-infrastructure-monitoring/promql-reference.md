@@ -90,7 +90,18 @@ ip -s link show enp0s3
 - RX: (31743705 − 31730701) / 15 ≈ 866.93 B/s; TX: (18501810 − 18493414) / 15 ≈ 559.73 B/s. Nominal interval, not exact PromQL rate equivalence.
 - See [extended operational baseline](experiment-03-dashboard-construction/operational-evaluation.md#extended-operational-baseline--december-27-2026) for raw values and comparison.
 - Read-only alert inventory: `curl -fsS http://127.0.0.1:9090/api/v1/rules` and `curl -fsS http://127.0.0.1:9090/api/v1/alertmanagers` (pipe to `python3 -m json.tool`). Both returned success with empty group/endpoint lists. These APIs do not inventory Grafana-managed rules. See [readiness record](experiment-04-alerts-troubleshooting/README.md).
-- A scrape status of zero, an absent series, and a data source error have distinct meanings. Alert configuration and failure-state testing are still pending.
+- A scrape status of zero, an absent series, and a data source error have distinct meanings. A Grafana-managed rule and controlled exporter interruption were subsequently verified; see below.
+
+### Incident 01 — scrape failure and recovery (December 27, executed)
+
+| Linux check | PromQL / Grafana | Verified interpretation |
+|---|---|---|
+| `systemctl is-active prometheus-node-exporter` | `up{job="node"}` | active / 1 → inactive / 0 → active / 1 |
+| `sudo ss -ltnp 'sport = :9100'` | Node Exporter Status | listener disappeared and returned (combined port check executed) |
+| `systemctl --failed` | NodeExporterDown | zero failed units does not rule out an intentionally stopped service |
+| `sudo journalctl -u lab04-node-exporter-recovery.service --no-pager -n 30` | final UP / Normal | scheduled recovery journal and final alert check independently agree |
+
+The Grafana alert evaluated an instant query below 1 every 30 seconds with a one-minute pending period. A configured target returning `up=0` means a scrape was unsuccessful; an absent target series and a failed query are different states. Do not apply dashboard value mappings as alert conditions or equate the scrape metric with systemd process status in every possible failure. See [full commands and incident report](experiment-04-alerts-troubleshooting/incident-01-node-exporter-interruption.md). External delivery and acknowledgement were not tested.
 
 ## Resources
 - [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
