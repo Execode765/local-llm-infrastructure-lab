@@ -30,7 +30,7 @@ For example, free -m reported 3221 MiB available (~3.15 GiB); the recording disp
 
 ## 5. Why Would Anyone Want This?
 
-History lets operators compare normal behavior with later incidents, spot trends and plan capacity. Rather than constantly running commands, they can view the dashboard, then investigate surprising values directly at the source. Monitoring also has resource costs and blind spots: the guest cannot automatically report all physical host sensors; a stopped Prometheus cannot reliably report its own outage; and no graph can replace independent diagnosis. Alert rules are a separate future exercise.
+History lets operators compare normal behavior with later incidents, spot trends and plan capacity. Rather than constantly running commands, they can view the dashboard, then investigate surprising values directly at the source. Monitoring also has resource costs and blind spots: the guest cannot automatically report all physical host sensors; a stopped Prometheus cannot reliably report its own outage; and no graph can replace independent diagnosis. Alert rules are separate from dashboards; our first controlled alert exercise is now recorded below.
 
 ## 6. What Did We Learn?
 
@@ -48,8 +48,16 @@ The relationship works in both directions as a learning practice. Start with a L
 - [Operational evaluation chart and native evidence](../labs/lab-04-infrastructure-monitoring/experiment-03-dashboard-construction/operational-evaluation.md)
 - [PromQL reference and command study guide](../labs/lab-04-infrastructure-monitoring/promql-reference.md)
 
-Dashboard construction and baseline reconciliation observed; save/reopen confirmed by operator, exports reviewed and final recovery snapshot verified. Experiment 03 complete within VM scope; import and restore not tested. No claim of production deployment or completed alerting.
+Dashboard construction and baseline reconciliation observed; save/reopen confirmed by operator, exports reviewed and final recovery snapshot verified. Experiment 03 complete within VM scope; import and restore not tested. No claim of production deployment or full alerting experiment completion.
 
 ## 9. AI-Assisted Educational Documentation
 
 Kelli Love (EXEcode765) directed the project, authorized changes, ran the commands, built the panels and supplied observations. ChatGPT assisted with engineering instruction, interpretation and documentation. The goal is independent reproduction and understanding through deliberate practice.
+
+## 10. From observation to alerting — controlled incident
+
+On December 27, Kelli approved a short Node Exporter interruption. We armed an automatic three-minute restart timer before stopping the service. Linux reported the exporter inactive and its port disappeared; Prometheus continued running and reported `up{job="node"}` as 0. Grafana displayed Down and fired its own NodeExporterDown alert. The timer restarted the exporter; Prometheus reported 1 again and the dashboard and alert returned to healthy states.
+
+A monitoring system is not the same thing as its notification channel: alert evaluation worked, but external notification delivery and acknowledgement were not tested. A cleanly stopped service can be inactive while systemctl --failed lists no failures. An unsuccessful scrape, no returned series and a query error are distinct problems. Scraping, alert evaluation, pending duration and dashboard refresh each run on their own schedule.
+
+See [Incident 01 technical record and operational evaluation](../labs/lab-04-infrastructure-monitoring/experiment-04-alerts-troubleshooting/incident-01-node-exporter-interruption.md). Experiment 04 remains in progress.
