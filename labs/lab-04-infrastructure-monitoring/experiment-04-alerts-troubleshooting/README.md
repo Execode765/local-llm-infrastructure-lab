@@ -1,6 +1,6 @@
 # Lab 04 — Experiment 04: Alerts & Troubleshooting
 
-**Status:** In progress — Incident 01 controlled Node Exporter interruption and recovery verified; remaining objectives pending.  
+**Status:** In progress — Incident 01 and Resource Test 01 (CPU) verified; remaining objectives pending.  
 **Last verified checkpoint:** December 27, 2026 (Indiana local time).  
 **Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator; ChatGPT, AI-assisted engineering tutor and documentation collaborator.
 
@@ -59,10 +59,11 @@ Prometheus-managed rule inventory is not an inventory of Grafana-managed rules o
 - Operator approved bounded interruption; automatic three-minute restart timer confirmed before stopping Node Exporter.
 - Prometheus scrape changed 1 → 0 → 1; Grafana alert firing and final Normal observed; dashboards recovered; no failed units and all three loopback listeners restored.
 - [Incident 01 engineering record, commands and operational evaluation](incident-01-node-exporter-interruption.md).
-- Acknowledgement/silence, external notification delivery, and separate resource/load testing remain unverified. Experiment 04 remains in progress.
+- [Resource Test 01 — bounded CPU workload and telemetry reconciliation](resource-test-01-cpu.md): timeout and recovery verified; historical one-minute CPU 51.55%, five-minute CPU 25.60% at the same timestamp. Native and dashboard comparisons not synchronized.
+- CPU alert, memory testing, acknowledgement/silence and external notification delivery remain unverified. Experiment 04 remains in progress.
 
 ## Resume here
 
-Review Incident 01 and retain evidence. Confirm host CPU/RAM headroom and obtain explicit approval before a separate bounded resource/load test. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
+Review Incident 01 and Resource Test 01. Next: configure and preview a lab-only Grafana CPU alert using the one-minute rate query; confirm Normal before separately approving and running a bounded trigger/recovery test. Recheck host/guest headroom before additional load. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
 
 [Back to Lab 04 roadmap](../README.md)
