@@ -1,6 +1,6 @@
 # Lab 04 — Experiment 04: Alerts & Troubleshooting
 
-**Status:** Read-only readiness checks completed; controlled testing not started.  
+**Status:** In progress — Incident 01 controlled Node Exporter interruption and recovery verified; remaining objectives pending.  
 **Last verified checkpoint:** December 27, 2026 (Indiana local time).  
 **Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator; ChatGPT, AI-assisted engineering tutor and documentation collaborator.
 
@@ -50,20 +50,19 @@ Get-PSDrive F | Select-Object Name, Used, Free
 | Prometheus /api/v1/rules | success; groups: [] | No loaded Prometheus-managed rule groups |
 | Prometheus /api/v1/alertmanagers | success; activeAlertmanagers: [], droppedAlertmanagers: [] | No discovered active or dropped Alertmanager endpoints |
 
-Prometheus-managed rule inventory is not an inventory of Grafana-managed rules or its internal notification routing. Inspect Grafana Alert rules separately before creating anything. Dashboard mappings and gauge thresholds are visualizations, not notification rules. Host CPU/RAM headroom should be rechecked before any resource stress test; storage and guest baseline alone do not establish host compute capacity.
+Prometheus-managed rule inventory is not an inventory of Grafana-managed rules or its internal notification routing. Grafana Alert rules were subsequently inspected and one approved rule was created. Dashboard mappings and gauge thresholds are visualizations, not notification rules. Host CPU/RAM headroom should be rechecked before any resource stress test; storage and guest baseline alone do not establish host compute capacity.
 
 ## Execution record
 
-- **Date readiness begun:** December 27, 2026.
-- **Environment / resource checks:** Guest baseline, host F: storage, loopback listeners and Prometheus alert inventory verified; Grafana alert inventory and pre-load host compute checks pending.
-- **Controlled incident commands executed:** None.
-- **Alert state transitions / delivery:** Not tested.
-- **Completion status:** Readiness documented; experiment not complete.
+- Readiness recorded December 27, 2026.
+- Grafana-managed NodeExporterDown configured and healthy pre-check verified.
+- Operator approved bounded interruption; automatic three-minute restart timer confirmed before stopping Node Exporter.
+- Prometheus scrape changed 1 → 0 → 1; Grafana alert firing and final Normal observed; dashboards recovered; no failed units and all three loopback listeners restored.
+- [Incident 01 engineering record, commands and operational evaluation](incident-01-node-exporter-interruption.md).
+- Acknowledgement/silence, external notification delivery, and separate resource/load testing remain unverified. Experiment 04 remains in progress.
 
 ## Resume here
 
-[Experiment 03](../experiment-03-dashboard-construction/README.md) closed December 26; final recovery snapshot Lab04-Experiment03-PostDeployment verified (restore not tested). Next: inspect Grafana Alerting → Alert rules without editing, review existing rules and propose a single Grafana-managed Node Exporter scrape failure alert using the existing Prometheus data source; approval required before changing configuration or stopping any service.
-
-Proposed controlled test (not executed): establish healthy state; create and verify an approved rule; temporarily stop only Node Exporter with a defined recovery deadline while retaining SSH, Prometheus and Grafana; observe the scrape failure and alert transition; restart Node Exporter; check service, scrape, dashboards and alert recovery. Do not interrupt networking, SSH or the entire VM. A missing series or data source error is distinct from a scrape value of zero; determine behavior before relying on the alert. No additional packages, external notification recipients or public exposure authorized. Reconfirm host CPU/RAM availability and explicitly approve a separate bounded load test later.
+Review Incident 01 and retain evidence. Confirm host CPU/RAM headroom and obtain explicit approval before a separate bounded resource/load test. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
 
 [Back to Lab 04 roadmap](../README.md)
