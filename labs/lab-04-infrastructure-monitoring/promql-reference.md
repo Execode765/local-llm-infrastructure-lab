@@ -103,6 +103,10 @@ ip -s link show enp0s3
 
 The Grafana alert evaluated an instant query below 1 every 30 seconds with a one-minute pending period. A configured target returning `up=0` means a scrape was unsuccessful; an absent target series and a failed query are different states. Do not apply dashboard value mappings as alert conditions or equate the scrape metric with systemd process status in every possible failure. See [full commands and incident report](experiment-04-alerts-troubleshooting/incident-01-node-exporter-interruption.md). External delivery and acknowledgement were not tested.
 
+### Resource Test 01 — query window comparison (executed December 27 EST)
+
+At a fixed timestamp (2026-12-28T02:14:45Z), an instant Prometheus API query returned 51.5472% for the one-minute window and 25.6046% for the five-minute window. Same metric, instance and evaluation timestamp; only the lookback changed. Use the native command `vmstat 1 6` (skip first CPU report, use 100 minus idle), `uptime` for load average and `pgrep -ax yes` to verify workload clearance. These checks are not interchangeable or necessarily synchronized. See [full commands, measurements and limitations](experiment-04-alerts-troubleshooting/resource-test-01-cpu.md). The CPU alert has not yet been configured or tested.
+
 ## Resources
 - [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
 - [Prometheus Node Exporter guide](https://prometheus.io/docs/guides/node-exporter/)
