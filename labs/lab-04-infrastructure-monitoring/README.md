@@ -1,9 +1,9 @@
 # Lab 04 — Infrastructure Monitoring & Dashboard Building
 
-**Status:** In progress — Experiments 01–03 completed within VM scope; Experiment 04 readiness recorded; controlled testing not started; Experiment 05 not started  
+**Status:** In progress — Experiments 01–03 completed within VM scope; Experiment 04 in progress; Incident 01 verified; Experiment 05 not started  
 **Plan approved:** 2026-11-22  
-**Next action:** Inspect Grafana alert rule inventory; obtain approval for the first controlled test  
-**Last verified checkpoint:** 2026-12-27 — Extended 18h 24m baseline and Experiment 04 read-only readiness recorded; no fault injection or alert changes.
+**Next action:** Review Incident 01; recheck resources and obtain approval for a separate bounded load test  
+**Last verified checkpoint:** 2026-12-27 — Incident 01 controlled Node Exporter interruption, alert firing and recovery verified; final alert Normal.
 
 ## Purpose
 
@@ -24,7 +24,7 @@ Learn to observe, measure, troubleshoot, and explain the health of existing infr
 | 01 | [Baseline Assessment & Monitoring Fundamentals](experiment-01-baseline/README.md) | Completed | [Verified baseline and readiness addendum](experiment-01-baseline/README.md) |
 | 02 | [Metrics Collection](experiment-02-metrics-collection/README.md) | Completed | Both services active; two targets up, eight samples per target over two minutes, SSH browser access verified |
 | 03 | [Dashboard Construction](experiment-03-dashboard-construction/README.md) | Completed | Nine panels, 12 queries, [operational evaluation](experiment-03-dashboard-construction/operational-evaluation.md), exports reviewed, snapshot verified |
-| 04 | [Alerts & Troubleshooting](experiment-04-alerts-troubleshooting/README.md) | Readiness recorded; controlled tests pending | Guest baseline, storage, loopback listeners and Prometheus alert inventory verified; no controlled incidents or alerts tested |
+| 04 | [Alerts & Troubleshooting](experiment-04-alerts-troubleshooting/README.md) | In progress; Incident 01 verified | [Controlled interruption and recovery](experiment-04-alerts-troubleshooting/incident-01-node-exporter-interruption.md); remaining objectives pending |
 | 05 | [Windows & Local LLM Monitoring](experiment-05-windows-ollama/README.md) | Not started; conditional on resources | No exporter or AI telemetry integration verified |
 
 ## Current architecture (VM monitoring deployed)
@@ -37,9 +37,9 @@ Node Exporter exposes host metrics; Prometheus scrapes and stores time-series da
 
 ## Resume here
 
-**Current checkpoint: Experiment 03 complete (2026-12-26); Experiment 04 read-only readiness recorded (2026-12-27).** See [Experiment 03 checkpoint](experiment-03-dashboard-construction/README.md), [operational evaluation](experiment-03-dashboard-construction/operational-evaluation.md), [PromQL study guide](promql-reference.md) and [concepts explained](../../concepts-explained/06-infrastructure-monitoring-explained.md). Three services active, zero failed units; native CPU and network samples broadly consistent with dashboard observations, not synchronized.
+**Current checkpoint: Experiment 03 complete (2026-12-26); Experiment 04 Incident 01 verified (2026-12-27).** See [Experiment 03 checkpoint](experiment-03-dashboard-construction/README.md), [operational evaluation](experiment-03-dashboard-construction/operational-evaluation.md), [PromQL study guide](promql-reference.md) and [concepts explained](../../concepts-explained/06-infrastructure-monitoring-explained.md). Three services active, zero failed units; native CPU and network samples broadly consistent with dashboard observations, not synchronized.
 
-Next action: [Experiment 04](experiment-04-alerts-troubleshooting/README.md) — inspect Grafana alert inventory and approve first bounded test; no alert rules created or failure tests started. Final recovery snapshot Lab04-Experiment03-PostDeployment verified; restore not tested. [Reviewed dashboard JSON](experiment-03-dashboard-construction/dashboards/EXEcode765-Infrastructure-Overview-v1.0-portable-reviewed.json) published after static review; import not tested. Dedicated SSH alias remains proposed. No changes to physical nodes or additional monitoring scope authorized.
+Next action: [Experiment 04](experiment-04-alerts-troubleshooting/README.md) — review [Incident 01](experiment-04-alerts-troubleshooting/incident-01-node-exporter-interruption.md); recheck host capacity and approve a separate bounded resource test. Acknowledgement and external delivery not tested. Final recovery snapshot Lab04-Experiment03-PostDeployment verified; restore not tested. [Reviewed dashboard JSON](experiment-03-dashboard-construction/dashboards/EXEcode765-Infrastructure-Overview-v1.0-portable-reviewed.json) published after static review; import not tested. Dedicated SSH alias remains proposed. No changes to physical nodes or additional monitoring scope authorized.
 
 After every work session, update: (1) experiment status, (2) commands executed and observed outcomes, (3) unresolved issues, (4) next exact action, (5) date of last verified checkpoint. Keep this file as the authoritative navigation and resumption index.
 
@@ -49,4 +49,4 @@ For each experiment record objective, prerequisites, safety/rollback considerati
 
 **Working principles:** Build → Test → Understand → Document → Verify; Identify → Explain → Recommend → Document.
 
-*Experiments 01–03 complete within VM scope; Experiment 04 readiness recorded, controlled testing pending; Experiment 05 unstarted.*
+*Experiments 01–03 complete within VM scope; Experiment 04 in progress, Incident 01 verified; Experiment 05 unstarted.*
