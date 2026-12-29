@@ -1,7 +1,7 @@
 # Lab 04 — Experiment 04: Alerts & Troubleshooting
 
-**Status:** In progress — Incident 01 and Resource Test 01 (CPU) verified; remaining objectives pending.  
-**Last verified checkpoint:** December 27, 2026 (Indiana local time).  
+**Status:** In progress — Incidents 01–02 and Resource Test 01 (CPU) verified; remaining objectives pending.  
+**Last verified checkpoint:** December 28, 2026 (Indiana local time).  
 **Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator; ChatGPT, AI-assisted engineering tutor and documentation collaborator.
 
 ## Objective
@@ -60,10 +60,11 @@ Prometheus-managed rule inventory is not an inventory of Grafana-managed rules o
 - Prometheus scrape changed 1 → 0 → 1; Grafana alert firing and final Normal observed; dashboards recovered; no failed units and all three loopback listeners restored.
 - [Incident 01 engineering record, commands and operational evaluation](incident-01-node-exporter-interruption.md).
 - [Resource Test 01 — bounded CPU workload and telemetry reconciliation](resource-test-01-cpu.md): timeout and recovery verified; historical one-minute CPU 51.55%, five-minute CPU 25.60% at the same timestamp. Native and dashboard comparisons not synchronized.
-- CPU alert, memory testing, acknowledgement/silence and external notification delivery remain unverified. Experiment 04 remains in progress.
+- [Incident 02 — controlled CPU alert](incident-02-cpu-alert.md): Pending, Alerting and Normal independently verified in Grafana History; historical Prometheus peak 68.54%, timeout and zero remaining test processes verified. Old browser display was misleading; no rerun needed.
+- Memory testing, acknowledgement/silence and external notification delivery remain unverified. Experiment 04 remains in progress.
 
 ## Resume here
 
-Review Incident 01 and Resource Test 01. Next: configure and preview a lab-only Grafana CPU alert using the one-minute rate query; confirm Normal before separately approving and running a bounded trigger/recovery test. Recheck host/guest headroom before additional load. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
+Review Incidents 01–02 and Resource Test 01. Next: recheck host/guest resource headroom and guest load average after recovery; propose a bounded memory test and obtain approval before additional load. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
 
 [Back to Lab 04 roadmap](../README.md)
