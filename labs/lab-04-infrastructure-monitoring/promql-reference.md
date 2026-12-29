@@ -111,6 +111,10 @@ At a fixed timestamp (2026-12-28T02:14:45Z), an instant Prometheus API query ret
 
 Use the Prometheus `/api/v1/query_range` endpoint with explicit `start`, `end` and `step` to reconstruct a historical event. A 15-second query step is not an alert evaluation interval or a guarantee that samples were collected at those exact times. The same one-minute CPU rate query returned a peak sampled 68.54%; Grafana History independently recorded Pending (31.22%), Alerting (54.27%), then Normal (10.82%). An open browser page displayed older data; it was not evidence of failed alert evaluation. See [Incident 02 — commands, raw values and timeline](experiment-04-alerts-troubleshooting/incident-02-cpu-alert.md).
 
+### Incident 03 — memory gauge and native reconciliation (December 28 EST)
+
+`100 * (1 - node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"})` gives utilization relative to available memory. These are gauges; no `rate()` needed. Use `free -m` and compute 100 × (1 − available / total). In a controlled 768 MiB workload, 2459/3915 MiB available yielded 37.1903% native versus 37.2034% from the Prometheus API; after recovery 3215 MiB available gave 17.8799% versus 17.8656%. Readings in the same diagnostic loop are near-contemporaneous, not strictly simultaneous; scrape timing and rounded MiB matter. Alert Pending → Alerting → Normal independently verified. [Incident 03 commands, selected samples and alert history](experiment-04-alerts-troubleshooting/incident-03-memory-alert.md).
+
 ## Resources
 - [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
 - [Prometheus Node Exporter guide](https://prometheus.io/docs/guides/node-exporter/)
