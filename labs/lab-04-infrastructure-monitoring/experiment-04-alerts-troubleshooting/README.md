@@ -61,10 +61,11 @@ Prometheus-managed rule inventory is not an inventory of Grafana-managed rules o
 - [Incident 01 engineering record, commands and operational evaluation](incident-01-node-exporter-interruption.md).
 - [Resource Test 01 — bounded CPU workload and telemetry reconciliation](resource-test-01-cpu.md): timeout and recovery verified; historical one-minute CPU 51.55%, five-minute CPU 25.60% at the same timestamp. Native and dashboard comparisons not synchronized.
 - [Incident 02 — controlled CPU alert](incident-02-cpu-alert.md): Pending, Alerting and Normal independently verified in Grafana History; historical Prometheus peak 68.54%, timeout and zero remaining test processes verified. Old browser display was misleading; no rerun needed.
-- Memory testing, acknowledgement/silence and external notification delivery remain unverified. Experiment 04 remains in progress.
+- [Incident 03 — controlled memory alert](incident-03-memory-alert.md): 768 MiB allocation, 120s hold, native Linux/Prometheus agreement before/during/after; Pending 30s, Alerting 90s, automatic Normal, exit 0, zero failed units.
+- Acknowledgement/silence and external notification delivery remain unverified. Experiment 04 remains in progress.
 
 ## Resume here
 
-Review Incidents 01–02 and Resource Test 01. Next: recheck host/guest resource headroom and guest load average after recovery; propose a bounded memory test and obtain approval before additional load. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
+Review Incidents 01–03 and Resource Test 01. Next: review notification acknowledgement/silence objectives and propose a bounded local-only validation for separate approval; no further resource load required for the verified CPU and memory cases. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
 
 [Back to Lab 04 roadmap](../README.md)
