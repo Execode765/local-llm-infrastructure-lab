@@ -105,7 +105,11 @@ The Grafana alert evaluated an instant query below 1 every 30 seconds with a one
 
 ### Resource Test 01 — query window comparison (executed December 27 EST)
 
-At a fixed timestamp (2026-12-28T02:14:45Z), an instant Prometheus API query returned 51.5472% for the one-minute window and 25.6046% for the five-minute window. Same metric, instance and evaluation timestamp; only the lookback changed. Use the native command `vmstat 1 6` (skip first CPU report, use 100 minus idle), `uptime` for load average and `pgrep -ax yes` to verify workload clearance. These checks are not interchangeable or necessarily synchronized. See [full commands, measurements and limitations](experiment-04-alerts-troubleshooting/resource-test-01-cpu.md). The CPU alert has not yet been configured or tested.
+At a fixed timestamp (2026-12-28T02:14:45Z), an instant Prometheus API query returned 51.5472% for the one-minute window and 25.6046% for the five-minute window. Same metric, instance and evaluation timestamp; only the lookback changed. Use the native command `vmstat 1 6` (skip first CPU report, use 100 minus idle), `uptime` for load average and `pgrep -ax yes` to verify workload clearance. These checks are not interchangeable or necessarily synchronized. See [full commands, measurements and limitations](experiment-04-alerts-troubleshooting/resource-test-01-cpu.md). The CPU alert was subsequently configured and verified in Incident 02.
+
+### Incident 02 — historical range queries and alert history (December 28 EST)
+
+Use the Prometheus `/api/v1/query_range` endpoint with explicit `start`, `end` and `step` to reconstruct a historical event. A 15-second query step is not an alert evaluation interval or a guarantee that samples were collected at those exact times. The same one-minute CPU rate query returned a peak sampled 68.54%; Grafana History independently recorded Pending (31.22%), Alerting (54.27%), then Normal (10.82%). An open browser page displayed older data; it was not evidence of failed alert evaluation. See [Incident 02 — commands, raw values and timeline](experiment-04-alerts-troubleshooting/incident-02-cpu-alert.md).
 
 ## Resources
 - [Prometheus query examples](https://prometheus.io/docs/prometheus/latest/querying/examples/)
