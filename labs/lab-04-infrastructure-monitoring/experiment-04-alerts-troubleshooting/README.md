@@ -1,7 +1,7 @@
 # Lab 04 — Experiment 04: Alerts & Troubleshooting
 
-**Status:** In progress — Incidents 01–02 and Resource Test 01 (CPU) verified; remaining objectives pending.  
-**Last verified checkpoint:** December 28, 2026 (Indiana local time).  
+**Status:** Completed within approved local VM scope — Incidents 01–04 and Resource Test 01 verified; temporary notification test cleaned up.  
+**Last verified checkpoint:** December 31, 2026 EST (January 1, 2027 UTC) — final dashboard, post-cleanup service checks and recovery snapshot verified.  
 **Learning collaboration:** Kelli Love (EXEcode765), project owner and hands-on operator; ChatGPT, AI-assisted engineering tutor and documentation collaborator.
 
 ## Objective
@@ -62,10 +62,10 @@ Prometheus-managed rule inventory is not an inventory of Grafana-managed rules o
 - [Resource Test 01 — bounded CPU workload and telemetry reconciliation](resource-test-01-cpu.md): timeout and recovery verified; historical one-minute CPU 51.55%, five-minute CPU 25.60% at the same timestamp. Native and dashboard comparisons not synchronized.
 - [Incident 02 — controlled CPU alert](incident-02-cpu-alert.md): Pending, Alerting and Normal independently verified in Grafana History; historical Prometheus peak 68.54%, timeout and zero remaining test processes verified. Old browser display was misleading; no rerun needed.
 - [Incident 03 — controlled memory alert](incident-03-memory-alert.md): 768 MiB allocation, 120s hold, native Linux/Prometheus agreement before/during/after; Pending 30s, Alerting 90s, automatic Normal, exit 0, zero failed units.
-- Acknowledgement/silence and external notification delivery remain unverified. Experiment 04 remains in progress.
+- [Incident 04 — controlled alert notification lifecycle](incident-04-alert-notification-lifecycle.md): local webhook test and actual firing notifications delivered, one-minute repeats verified, scheduled five-minute rule-specific silence and resumption supported by sampled evidence, fresh firing episode automatically resolved and recovery webhook returned HTTP 200. Temporary rule/contact point removed, receiver no longer listening; original services, rules and dashboard intact. Separate human acknowledgement/escalation and external delivery remain untested.
 
 ## Resume here
 
-Review Incidents 01–03 and Resource Test 01. Next: review notification acknowledgement/silence objectives and propose a bounded local-only validation for separate approval; no further resource load required for the verified CPU and memory cases. No physical node monitoring, migration, public exposure or additional packages authorized. The Experiment 03 recovery snapshot and dashboard export are still available; restore/import not tested.
+Experiment 04 complete within local VM scope. Final snapshot `Lab04-Experiment04-PostAlertingValidation` captured December 31, 2026 at 20:34 EST; restore not tested. Three monitoring services active, zero failed systemd units, two targets up, three original rules Normal, nine dashboard panels populated. Next: [Experiment 05 — Windows & Local LLM Monitoring](../experiment-05-windows-ollama/README.md), beginning with a read-only host/guest capacity assessment and separate approval before integration. No physical monitoring, migration, public exposure or package installation authorized by this closeout.
 
 [Back to Lab 04 roadmap](../README.md)
