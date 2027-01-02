@@ -1,9 +1,9 @@
 # Lab 04 — Infrastructure Monitoring & Dashboard Building
 
-**Status:** Experiments 01–04 complete within approved VM scope; Experiment 05 Windows scope completed and documented; final VM checkpoint pending  
+**Status:** Completed within approved scope — Experiments 01–05 documented; final VM snapshot and post-capture health verified  
 **Plan approved:** 2026-11-22  
-**Next action:** capture and verify final Lab 04 VM snapshot; record exact name/time and post-capture health  
-**Last verified checkpoint:** 2027-01-01 EST — Windows dashboard completed; all three scrape targets UP, seven Windows collectors successful, seven dashboard exports passed JSON syntax and SHA-256 verification.
+**Next action:** Lab 04 closed; future work requires separate approval  
+**Last verified checkpoint:** 2027-01-01 20:14:53 EST (2027-01-02 01:14:53 UTC) — after final snapshot, all three guest monitoring services active, zero failed units and all three scrape targets UP.
 
 ## Purpose
 
@@ -25,7 +25,7 @@ Learn to observe, measure, troubleshoot, and explain the health of existing infr
 | 02 | [Metrics Collection](experiment-02-metrics-collection/README.md) | Completed | Both services active; two targets up, eight samples per target over two minutes, SSH browser access verified |
 | 03 | [Dashboard Construction](experiment-03-dashboard-construction/README.md) | Completed | Nine panels, 12 queries, [operational evaluation](experiment-03-dashboard-construction/operational-evaluation.md), exports reviewed, snapshot verified |
 | 04 | [Alerts & Troubleshooting](experiment-04-alerts-troubleshooting/README.md) | Completed within VM scope | [Controlled interruption and recovery](experiment-04-alerts-troubleshooting/incident-01-node-exporter-interruption.md), [CPU test](experiment-04-alerts-troubleshooting/resource-test-01-cpu.md), [CPU alert](experiment-04-alerts-troubleshooting/incident-02-cpu-alert.md), [memory alert](experiment-04-alerts-troubleshooting/incident-03-memory-alert.md), [notification lifecycle and cleanup](experiment-04-alerts-troubleshooting/incident-04-alert-notification-lifecycle.md) |
-| 05 | [Windows & Local LLM Monitoring](experiment-05-windows-ollama/README.md) | Windows scope complete; final VM snapshot pending | Windows Exporter, three targets UP, seven collectors successful, nine-panel dashboard, seven verified JSON exports. Ollama API reachable; inference/GPU telemetry and workload comparison deferred. |
+| 05 | [Windows & Local LLM Monitoring](experiment-05-windows-ollama/README.md) | Windows scope complete; final VM snapshot and post-capture health verified | Windows Exporter, three targets UP, seven collectors successful, nine-panel dashboard, seven verified JSON exports. Ollama API reachable; inference/GPU telemetry and workload comparison deferred. |
 
 ## Current architecture (Windows and VM monitoring deployed)
 
@@ -41,9 +41,9 @@ Learn to observe, measure, troubleshoot, and explain the health of existing infr
 
 ## Resume here
 
-**Current checkpoint: Experiment 05 Windows scope verified (2027-01-01 EST).** See [Experiment 05 technical record](experiment-05-windows-ollama/README.md) for MSI privilege troubleshooting, configuration change control, dashboards, native metric validation, export hashes and limitations. Intermediate snapshot `Lab04-Experiment05-PostPrometheusIntegration` verified January 1 at 02:46 EST; final snapshot still pending.
+**Final checkpoint: Lab 04 closed within approved scope (2027-01-01 EST).** See [Experiment 05 technical record](experiment-05-windows-ollama/README.md) for MSI privilege troubleshooting, configuration change control, dashboards, native metric validation, export hashes and limitations. Intermediate snapshot `Lab04-Experiment05-PostPrometheusIntegration` verified January 1 at 02:46 EST. Final snapshot `Lab04-Final-PostInfrastructureMonitoringValidation` captured January 1 at 20:12 EST; VirtualBox showed the VM running. Post-capture verification at 20:14:53 EST (01:14:53 UTC January 2) confirmed all three guest monitoring services active, zero failed units, and all three Prometheus scrape targets UP.
 
-Next action: capture final Lab 04 VM snapshot, record exact name/time, verify monitoring remains healthy. VM snapshot does not include Windows host state or external-drive JSON exports. Physical node monitoring, inference/GPU instrumentation, full restoration, permanent external alert delivery and dedicated acknowledgement/escalation remain untested.
+No further action required for this approved scope. Snapshot restore was not tested. VM snapshot does not include Windows host state or external-drive JSON exports. Physical node monitoring, inference/GPU instrumentation, full restoration, permanent external alert delivery and dedicated acknowledgement/escalation remain untested.
 
 After every work session, update: (1) experiment status, (2) commands executed and observed outcomes, (3) unresolved issues, (4) next exact action, (5) date of last verified checkpoint. Keep this file as the authoritative navigation and resumption index.
 
@@ -53,4 +53,4 @@ For each experiment record objective, prerequisites, safety/rollback considerati
 
 **Working principles:** Build → Test → Understand → Document → Verify; Identify → Explain → Recommend → Document.
 
-*Experiments 01–04 complete within approved VM scope; Experiment 05 Windows monitoring completed; final VM checkpoint pending. Optional broader AI telemetry deferred.*
+*Lab 04 complete within approved scope; final snapshot and post-capture health verified. Optional broader AI telemetry deferred.*

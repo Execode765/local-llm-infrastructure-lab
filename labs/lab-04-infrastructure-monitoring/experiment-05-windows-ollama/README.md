@@ -1,8 +1,8 @@
 # Lab 04 — Experiment 05: Windows & Local LLM Monitoring
 
-**Status:** Windows infrastructure monitoring completed and documented within approved scope; final VM checkpoint pending.  
+**Status:** Windows infrastructure monitoring completed and documented within approved scope; final VM checkpoint and post-capture health verified.  
 **Execution:** 2027-01-01 EST (some guest logs are UTC).  
-**Last verified checkpoint:** 2027-01-01 — three Prometheus targets UP, seven Windows collectors successful, nine Windows dashboard panels populated, and seven dashboard exports verified against SHA-256 manifest.
+**Last verified checkpoint:** 2027-01-01 20:14:53 EST (2027-01-02 01:14:53 UTC) — final snapshot captured; three guest monitoring services active, zero failed units and three Prometheus targets UP.
 
 ## Objective and scope
 
@@ -140,6 +140,31 @@ Interactive PowerShell parsed a standalone `else` as a command after the success
 
 Windows monitoring is operational and its approved acceptance criteria are met. Ollama API connectivity and idle state verified, but dedicated inference latency/token throughput, GPU metrics, workload comparison and physical rack monitoring were **not implemented or tested**. The conditional broader telemetry objectives are deferred; no claims of completion for them. Existing Linux alert rules retain local-only configuration; no permanent external delivery was added. No new paid service or hardware was necessary.
 
-**Next action:** capture and verify final VirtualBox checkpoint, record exact snapshot name/time, and confirm stable monitoring after capture. No restore claim. See [future rack monitoring concept](../future-rack-monitoring-architecture.md) for proposed extension; this is not deployment authorization.
+## Final VirtualBox checkpoint and post-capture verification
+
+- VM: Local-LLM-Lab03-Ubuntu.
+- Snapshot: `Lab04-Final-PostInfrastructureMonitoringValidation`.
+- Captured January 1, 2027 at 20:12 EST (January 2, 01:12 UTC to minute precision), confirmed by VirtualBox Manager screenshot; VM displayed Running.
+- Post-capture check at 20:14:53 EST (January 2, 01:14:53 UTC):
+
+```bash
+date -u
+systemctl is-active grafana-server prometheus prometheus-node-exporter
+systemctl --failed
+curl -fsS -G http://127.0.0.1:9090/api/v1/query \
+  --data-urlencode 'query=up' | python3 -m json.tool
+```
+
+| Check | Observed |
+|---|---|
+| Grafana, Prometheus, Node Exporter | active / active / active |
+| Failed systemd units | 0 |
+| Windows exporter scrape (10.0.2.2:9182) | up=1 |
+| Prometheus self-scrape (127.0.0.1:9090) | up=1 |
+| Node Exporter scrape (127.0.0.1:9100) | up=1 |
+
+The post-capture check confirms service and scrape continuity at that checkpoint; the seven Windows collector-success values were verified earlier at final operational acceptance, not separately rechecked after capture. Snapshot creation was verified, not snapshot restoration. The snapshot covers guest state only, not host Windows configuration or external-drive files.
+
+**Closeout:** Lab 04 is complete within approved scope. See [future rack monitoring concept](../future-rack-monitoring-architecture.md) for proposed extension; this is not deployment authorization. No further work is required for the approved lab.
 
 [Back to Lab 04 roadmap](../README.md)
